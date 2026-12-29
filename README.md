@@ -1,5 +1,10 @@
 # Folds of the Yang–Lee zero variety of the antiferromagnetic Ising model
 
+> **Programs for the paper.** The folder [`cmp_checks/`](cmp_checks) contains the programs that check the
+> formulas and produce the figures and numerical values of *Collisions of Lee–Yang zeros in the Ising
+> antiferromagnet on coupled chains* (C.-F. Kam). Its `README.txt` lists the statement that each program checks.
+> The rest of this repository is the earlier working archive described below.
+
 Working archive for an ongoing project on the zeros of the antiferromagnetic Ising
 partition function on cylinders `C_N × P_L`. Scripts, reports, logs and data, kept in the
 state they were produced rather than tidied afterwards.
