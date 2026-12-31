@@ -3,6 +3,7 @@
 > **Programs for the paper.** The folder [`cmp_checks/`](cmp_checks) contains the programs that check the
 > formulas and produce the figures and numerical values of *Collisions of Lee–Yang zeros in the Ising
 > antiferromagnet on coupled chains* (C.-F. Kam). Its `README.txt` lists the statement that each program checks.
+> The manuscript (PDF, LaTeX source and figures) is in [`paper/`](paper).
 > The rest of this repository is the earlier working archive described below.
 
 Working archive for an ongoing project on the zeros of the antiferromagnetic Ising

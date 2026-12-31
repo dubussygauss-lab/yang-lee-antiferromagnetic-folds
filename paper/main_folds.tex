@@ -1,0 +1,1550 @@
+\documentclass[11pt]{amsart}
+\usepackage[a4paper,margin=2.9cm]{geometry}
+\usepackage{mathtools,amssymb,booktabs,enumitem,graphicx}
+\usepackage[colorlinks,allcolors=blue]{hyperref}
+\hypersetup{pdftitle={Collisions of Lee-Yang zeros in the Ising antiferromagnet on coupled chains},pdfauthor={Chon-Fai Kam},pdfkeywords={Ising antiferromagnet, Lee-Yang zeros, transfer matrix, monomer-dimer system, exceptional point}}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Ks}{K^*}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}[1]{\mathbf{1}[#1]}
+\newcommand{\bil}[2]{\langle #1,#2\rangle}
+\newcommand{\HighT}{Theorem~\ref{thm:high}}
+\newcommand{\Outer}{Proposition~\ref{prop:outer}}
+\newcommand{\Edges}{Section~\ref{sec:edges}}
+\newcommand{\HighTSec}{Section~\ref{sec:high}}
+\title[Collisions of Lee--Yang zeros in the Ising antiferromagnet]{Collisions of Lee--Yang zeros\\ in the Ising antiferromagnet on coupled chains}
+\author{Chon-Fai Kam}
+\thanks{Dipartimento di Fisica e Chimica ``Emilio Segr\`e'', Universit\`a degli Studi di Palermo, Via Archirafi 36, \mbox{I-90123} Palermo, Italy, and DSIMB, Inserm, BIGR U1134, Universit\'e Paris Cit\'e \& Universit\'e de La R\'eunion, 75015 Paris, France. E-mail: \texttt{dubussygauss@gmail.com}. ORCID: 0000-0002-0012-691X}
+\subjclass[2020]{82B20, 82B26, 26C10}
+\keywords{Ising antiferromagnet, Lee--Yang zeros, transfer matrix, monomer--dimer system, exceptional point}
+\begin{document}
+\begin{abstract}
+Heilmann and Lieb showed that the Lee--Yang zeros of an Ising antiferromagnet are real and negative at sufficiently high temperature if the lattice has a Hamilton walk. We study what happens to these zeros at lower temperature on a lattice of $L$ coupled closed chains, each with an even number $N$ of sites. A real zero can leave the real axis only after it has collided with a second one. We show that collisions occur at a positive temperature whenever $L\ge2$ and $N\ge4$, in contrast to the single chain and to the ferromagnet, where the zeros never meet. For two chains we find the lowest temperature above which all zeros are real whatever the length, so that the total magnetization is distributed like that of independent spins. This temperature is given by $k_BT^*=4|J|/\ln2$, where $J$ is the coupling constant, and the highest collision temperature tends to $T^*$ as the chains become long. At $T^*$ the transfer matrix has an exceptional point, and the value of $T^*$ can be understood as a balance between the N\'eel state and the state polarized by the field. When the number $L$ of chains increases, the highest collision temperature of long chains grows at least like $L/\ln L$. The temperature above which all zeros are real is therefore not bounded as the number of chains grows. The proof of this bound compares two values of the field at which the spectrum of the transfer matrix can be computed.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Lee and Yang~\cite{YL,LY} proposed to study phase transitions through the zeros of the partition function, and they proved that for the Ising ferromagnet all of these zeros lie on the unit circle in the plane of the variable $z=e^{2\beta h}$, where $h$ is the magnetic field and $\beta=1/k_BT$. The theorem holds for every lattice and at every temperature. The behaviour of the ferromagnet in a field is thereby reduced to the distribution of the zeros on a known curve. The theorem has been extended to general classes of ferromagnets~\cite{LSo}, and it can be derived from the theory of stable polynomials~\cite{BB}. For the nearest-neighbour ferromagnet on $\mathbb Z^d$, Jiang and Newman~\cite{JN} recently proved that the distance of the first zero from $h=0$ decreases, as the lattice grows, to the distance of the nearest singularity of the free energy. Wei and Liu~\cite{WL} showed that the zeros can be measured through the coherence of a probe spin, and they have since been observed in this way~\cite{Peng}. Zeros of the partition function of a small spin system have also been determined on a quantum computer~\cite{Fra}. In 1973 Ruelle~\cite[Section~2]{Rue} asked whether the zeros of other systems also tend to stay on lines or whether they can, for instance, fill two-dimensional regions. For the Ising antiferromagnet on the square lattice, which differs from the ferromagnet only in the sign of the coupling, we know of no rigorous answer.
+
+Some results suggest that the antiferromagnet is as simple as the ferromagnet, with the negative real axis in the place of the circle. Heilmann and Lieb~\cite{HL} showed that all zeros of the antiferromagnet are real and negative at sufficiently high temperature if the lattice has a Hamilton walk, that is, a walk along the bonds that visits every site exactly once. For the single chain, and for further systems studied by Lebowitz, Ruelle and Speer~\cite{LRS}, this is true at every temperature. On the other hand, Heilmann and Lieb remarked that their argument does not give a range of temperatures that is independent of the size of the lattice, and numerical work on the square lattice shows zeros away from the real axis~\cite{Kim,KimB,SBDS,AS}, whose number decreases as the temperature rises~\cite{KimB}. On Cayley trees, which have no Hamilton walk, Peters and Regts~\cite{PR} proved that the zeros accumulate at a non-real point of the unit circle at every temperature above the critical temperature of the tree. For lattices with a bounded number of neighbours the location of the zeros is also of interest in computer science. The partition function can be approximated efficiently in regions that are free of zeros~\cite{PaR,LSS}, while for the ferromagnet its approximation is a hard problem on the part of the unit circle where the zeros accumulate~\cite{BGPR}.
+
+The reality of the zeros has a direct meaning for the magnetization. A factor $z+e^{2\beta h_i}$ with real $h_i$ is, up to the factor $e^{\beta(h+h_i)}$, the partition function of a single free spin in the field $h-h_i$. If all zeros are real, the partition function is a product of such factors, one for each site. In every real field $h$ the total magnetization of the interacting spins then has the same distribution as that of independent spins in the fields $h-h_i$. The converse is also true~\cite{Pit}, so that a single pair of non-real zeros excludes such a description. If it holds, the magnetization satisfies a central limit theorem whenever its variance grows without bound~\cite{LPRS}. This raises the question at which temperature the zeros of a given lattice leave the real axis, and what becomes of this temperature when the lattice grows.
+
+\begin{figure}[t]
+\centering
+\includegraphics{fig_zeros.pdf}
+\caption{The real zeros of two antiferromagnets with eight spins. On the negative axis of $z$ the field is $h=i\pi/(2\beta)$ plus a real number, which is plotted against the temperature. (a) The zeros of a single chain never meet. (b) For two chains two pairs of zeros collide at $k_BT=2.596\,|J|$, and below this temperature these four zeros are non-real.}\label{fig:zeros}
+\end{figure}
+
+We study this question for the antiferromagnet on $L$ coupled chains of $N$ sites each. The chains are closed, $N$ is even, and the lattice is a piece of the square lattice that is periodic in one direction and has free boundaries in the other. Neighbouring spins $\sigma$ and $\sigma'$ have the energy $|J|\sigma\sigma'$. In the variable $z$ the partition function is a polynomial of degree $LN$ with real coefficients. At infinite temperature all $LN$ zeros coincide at $z=-1$. When the system is cooled they separate, and at first they are distinct and stay on the negative real axis. Since the coefficients are real, a zero can leave the real axis only after it has met a second one. We call such a meeting a collision. More precisely, $T$ is a collision temperature if the partition function at the temperature $T$ has a real multiple zero. Let $T_{\max}(L,N)$ be the highest collision temperature of $L$ chains of length $N$. Our first result says that there is a collision, and a highest one then exists (Section~\ref{ssec:m-coll}).
+
+\begin{theorem}\label{thm:exist}
+Let $L\ge2$ and let $N\ge4$ be even. There is a temperature $T>0$ at which the partition function has a real multiple zero.
+\end{theorem}
+
+For a single chain the statement is false, because the zeros are explicit and remain distinct at all temperatures. For the ferromagnet it is false as well, whatever the number of chains, since the zeros remain distinct on the circle~\cite{HL,NG,SS}. The two signs of the coupling thus behave in opposite ways as soon as two chains are coupled. Figure~\ref{fig:zeros} shows the real zeros of two lattices with eight spins, plotted as the fields $h_i$ introduced above.
+
+To prove the theorem we show that some zeros are non-real at low temperature. The zeros then approach the fields at which a spin with three or four neighbours turns over, $\pm3|J|$ for the two outer chains and $\pm4|J|$ for the interior chains. The zeros at $\pm4|J|$ are the zeros of a gas of hard squares, and some of them are non-real as soon as there are two interior chains. The same is true of the zeros of two coupled chains, which all lie at $\pm3|J|$. For three chains this argument is not available, and the decision lies with the zeros at $\pm3|J|$. At each of the fields $3|J|$ and $-3|J|$, where the spins of the two outer chains turn over, $N$ zeros coincide to leading order. We resolve this degeneracy for three chains in Section~\ref{sec:low} and for more chains in Appendix~\ref{app:outer}, and we count the non-real zeros among the $N$, or for five chains bound their number from below (Theorem~\ref{thm:low}). For four chains and for every even $L\ge6$, for example, all of them are non-real.
+
+The second result locates the collisions of two chains.
+
+\begin{theorem}\label{thm:top}
+Let $L=2$, let $N\ge4$ be even, and let
+\begin{equation}\label{eq:Tstar}
+k_BT^*=\frac{4|J|}{\ln2}.
+\end{equation}
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em]
+\item If $T\ge T^*$, all zeros of the partition function are real and simple.
+\item If $T<T^*$, the partition function has non-real zeros for all sufficiently large $N$.
+\end{enumerate}
+Hence $T_{\max}(2,N)<T^*$ for every $N$, and
+\begin{equation}\label{eq:m-top}
+\lim_{N\to\infty}T_{\max}(2,N)=T^*.
+\end{equation}
+\end{theorem}
+
+Figure~\ref{fig:plane} shows the zeros above and below $T^*$. The magnetization of two coupled chains of any length is distributed like that of independent spins if $T\ge T^*$, and for long chains this fails below $T^*$. Two coupled chains have no phase transition at a positive temperature in a real field, and $T^*$, which is $5.77\,|J|/k_B$, has a different meaning. It is the temperature at which the transfer matrix has an exceptional point at the complex field $h=|J|+i\pi/(2\beta)$, where two of its eigenvalues coincide together with their eigenvectors. The value $\ln2$ can be understood as a balance between two states of the ladder, the N\'eel state with its domain walls and the state polarized by the field. Part (i) holds for every length and not only for long chains. Its proof is a count. On a part of the negative real axis two eigenvalues of the transfer matrix are complex conjugate, and each time their phase advances by $\pi/N$ the partition function changes its sign. This accounts for all $2N$ zeros if the pair is larger in modulus than the other two eigenvalues, and a polynomial inequality shows that this is the case for $T\ge T^*$.
+
+\begin{figure}[t]
+\centering
+\includegraphics{fig_plane.pdf}
+\caption{The zeros of two chains with $N=32$ in the plane of the magnetic field, at one temperature above $k_BT^*=5.77\,|J|$ and at two temperatures below it. The horizontal line is the negative real axis of $z$. (a) Above $T^*$ all $64$ zeros lie on this line. (b), (c) Below $T^*$ some of them have left it, $16$ in (b) and $28$ in (c). On the closed curves the two largest eigenvalues of the transfer matrix have equal modulus, and the non-real zeros of long chains accumulate there (Section~\ref{ssec:g-limit}). Above $T^*$ no such curve appears.}\label{fig:plane}
+\end{figure}
+
+The third result concerns the limit of many chains. Let $T_c$ be the critical temperature of the square lattice in zero field, $k_BT_c=2|J|/\ln(1+\sqrt2)$.
+
+\begin{theorem}\label{thm:g-main}
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em]
+\item Let $T>T_c$. For every sufficiently large $L$ there is a number $c_L>0$ such that the partition function has at least $c_LN$ non-real zeros, counted with multiplicity, at the temperature $T$ for every sufficiently large even $N$.
+\item For every sufficiently large $L$ and with $N$ even,
+\begin{equation}\label{eq:g-rate}
+\liminf_{N\to\infty}T_{\max}(L,N)\ge \frac{2L}{5\ln L}\,\frac{|J|}{k_B}.
+\end{equation}
+For even $L$ the factor $2/5$ can be replaced by $1/2$.
+\end{enumerate}
+\end{theorem}
+
+By part (ii) the temperature above which all zeros are real cannot be bounded independently of the number of chains. The argument of Heilmann and Lieb does not give a bound independent of the size, and for these lattices there is none. Part (i) adds that the non-real zeros are numerous. At every fixed temperature above $T_c$, however high, their number grows in proportion to the length once the number of chains is large.
+
+The three theorems are proved by different methods. For more than two chains we know of no closed form for the spectrum of the transfer matrix in a general complex field. At low temperature one can expand in powers of $e^{-2\beta|J|}$, and the question whether a group of nearly coinciding zeros is real becomes a question about a hard-core gas on a ring. For two chains the transfer matrix has only four rows, and its eigenvalues can be compared directly on the whole negative real axis. For many chains this is no longer possible, but there are two fields at which the spectrum of the transfer matrix can be computed. One of them is $h=0$, where the two leading eigenvalues are separated by a gap if $T>T_c$. The other one is $z=-1$, where the model reduces to free fermions and where Lee and Yang~\cite{LY} gave the free energy of the square lattice. There the gap is exponentially small in the number of chains, or it vanishes. If almost all zeros were real, the logarithm of the ratio of the two leading eigenvalues would be a non-negative superharmonic function away from the negative real axis, and such a function cannot decrease so fast from one field to the other.
+
+On coupled chains the negative real axis therefore does not play the role for the antiferromagnet that the circle plays for the ferromagnet. Each finite lattice has a temperature above which it does so, but for long chains this temperature is not bounded when the number of chains increases.
+
+The paper is organized as follows. Section~\ref{sec:model} defines the model and the collision temperatures. In Section~\ref{sec:chain} we compute the zeros of a single chain. Section~\ref{sec:disc} relates the collisions to a discriminant and shows that the points $z=\pm1$ are free of zeros at every positive temperature. In Sections~\ref{sec:newton} and~\ref{sec:edges} we find the size of every zero at low temperature and the polynomials that determine the zeros to leading order. Section~\ref{sec:low} follows the zeros of the smallest lattice through its collision, shows that some zeros of every lattice are non-real at low temperature, and proves Theorem~\ref{thm:exist}. Section~\ref{sec:high} presents the theorem of Heilmann and Lieb in the form that we need. Theorem~\ref{thm:top} is proved in Section~\ref{sec:two}, where we also explain the value of $T^*$ and give a criterion for more than two chains, and Theorem~\ref{thm:g-main} in Section~\ref{sec:grow}. Section~\ref{sec:open} contains open problems. Appendix~\ref{app:outer} treats the zeros of the outer chains for four and more chains, and Appendix~\ref{app:sec} derives an equation for the spectrum at $z=-1$. The formulas were checked with computer programs, which are provided as supplementary material. The three theorems are proved without numerical computation. Their proofs use a computer only for two pieces of symbolic algebra, the expansion of a determinant with four rows in Lemma~\ref{lem:T2} and the identities \eqref{eq:a-M} and \eqref{eq:a-V}.
+
+
+\section{The model}\label{sec:model}
+
+We fix the notation for the lattice, the partition function and the transfer matrix, and we show that the highest collision temperature is well defined.
+
+\subsection{Coupled chains}\label{ssec:m-model}
+
+The lattice consists of $L$ chains of $N$ sites each. Every chain is closed, so that the site $j$ of a chain is a neighbour of the sites $j\pm1$ modulo $N$, and the site $j$ of the chain $r$ is in addition a neighbour of the site $j$ of the chains $r\pm1$. The first and the last chain are not coupled to each other (Figure~\ref{fig:lattice}). There are $LN$ sites and
+\begin{equation}\label{eq:m-E}
+E=(2L-1)N
+\end{equation}
+bonds. Throughout, $N$ is even and we write $n=N/2$. For odd $N$ an alternating pattern does not fit on a chain, the antiferromagnet is frustrated, and the low-temperature analysis of this paper does not apply.
+
+\begin{figure}[ht]
+\centering
+\includegraphics{fig_lattice.pdf}
+\caption{Three coupled chains with $N=8$. The dotted lines indicate that each chain is closed. The filled and open sites form the two sublattices, and in a N\'eel state all spins of one sublattice are up and all spins of the other are down.}\label{fig:lattice}
+\end{figure}
+
+Each site carries a spin $\sigma_i=\pm1$, and the energy of a configuration in the field $h$ is
+\begin{equation}\label{eq:m-H}
+H=|J|\sum_{\langle i,j\rangle}\sigma_i\sigma_j-h\sum_i\sigma_i ,
+\end{equation}
+where the first sum is over the bonds. We use the variables
+\begin{subequations}\label{eq:m-az}
+\begin{align}
+a&=e^{-2\beta|J|},\\
+z&=e^{2\beta h},
+\end{align}
+\end{subequations}
+so that $a$ increases from $0$ to $1$ as the temperature increases from zero to infinity. A bond that joins equal spins then carries the factor $a$ relative to a bond that joins opposite spins, and an up spin carries the factor $z$ relative to a down spin. If $S$ denotes the set of up spins and $A(S)$ the number of bonds that join equal spins, the partition function is
+\begin{equation}\label{eq:m-Z}
+\sum_\sigma e^{-\beta H}=e^{\beta|J|E-\beta hLN}F(a,z)
+\end{equation}
+with
+\begin{equation}\label{eq:m-F}
+F(a,z)=\sum_Sa^{A(S)}z^{|S|} .
+\end{equation}
+For fixed $a>0$ this is a polynomial of degree $LN$ in $z$ with positive coefficients. Its zeros are the Lee--Yang zeros of the model. None of them is positive, and since $A$ is unchanged when all spins are flipped, they are invariant under $z\mapsto1/z$. The values $a>1$ describe the ferromagnet with the same $|J|$.
+
+The partition function can be built up column by column. A column consists of the $L$ spins with the same position $j$ along the chains, and if $s$ and $s'$ are the states of two neighbouring columns, then $F(a,z)=\tr T^N$ with the transfer matrix
+\begin{equation}\label{eq:m-T}
+T_{ss'}=\prod_{r=1}^{L}a^{[s_r=s_r']}\prod_{r=1}^{L-1}a^{[s_r'=s_{r+1}']}\,z^{n(s')},
+\end{equation}
+where $n(s')$ is the number of up spins of $s'$ and a bracket equals $1$ if the statement inside is true and $0$ otherwise. This form is used in Sections~\ref{sec:two} and~\ref{sec:grow}. In Section~\ref{sec:low} it is more convenient to sum chain by chain, and we then refer to the chains as the rows of the lattice.
+
+\subsection{Collisions}\label{ssec:m-coll}
+
+By a collision we mean a real multiple zero of $F(a,\cdot)$ at some $a$ with $0<a<1$, and we call the corresponding temperature a collision temperature. As long as all zeros are real and simple, each of them is an analytic function of the temperature. The real zeros then form $LN$ disjoint curves in the plane of the temperature and the field variable $z$, each of which is a graph over the temperature axis. Since $F$ has real coefficients, a real zero can leave the real axis only together with a second one, after the two have met. In the simplest case, which is seen in Figure~\ref{fig:zeros}(b), two of the curves join at the collision and end there, and the projection of the set of real zeros to the temperature axis has a fold. The image of the pair under $z\mapsto1/z$ does the same at the same temperature, so that the number of real zeros then changes by four.
+
+The highest collision temperature $T_{\max}(L,N)$ of the introduction is well defined for $L\ge2$ and even $N\ge4$. The set of collision temperatures is not empty by Theorem~\ref{thm:exist}, and it is bounded because all zeros are simple at sufficiently high temperature by \HighT. Since a limit of real multiple zeros is a real multiple zero, a limit of collision temperatures is again a collision temperature if it is positive, and the set has a largest element. If some zero is non-real at a temperature $T$, then $T_{\max}(L,N)>T$. Indeed, let $T_1$ be the infimum of the temperatures above which all zeros are real and simple. At $T_1$ all zeros are real, being limits of real zeros, and they are not all simple, because real simple zeros of a real polynomial remain real and simple when the coefficients change slightly. Hence $T_1>T$ is a collision temperature.
+
+\section{A single chain}\label{sec:chain}
+
+For one chain everything can be computed, and the result serves as a reference for the following sections. The lattice is a ring of $N$ sites with $E=N$ bonds, and the transfer matrix \eqref{eq:m-T} is
+\begin{equation}\label{eq:c-T}
+T=\begin{pmatrix}a&z\\1&az\end{pmatrix}.
+\end{equation}
+Its trace is $a(1+z)$ and its determinant is $-(1-a^2)z$. Lee and Yang~\cite{LY} gave the zeros of the closed Ising chain in closed form. We state the result in the variable $w=z+1/z$, which is $2\cosh2\beta h$.
+
+\begin{proposition}\label{prop:chain}
+Let $L=1$, let $N\ge4$ be even, and put
+\begin{equation}\label{eq:c-ck}
+c_k=\cos^2\frac{(2k-1)\pi}{2N}
+\end{equation}
+for $k=1,\dots,n$. Then
+\begin{equation}\label{eq:c-F}
+F(a,z)=a^Nz^{n}\prod_{k=1}^{n}\Bigl(z+\frac1z+2+4c_k\,\frac{1-a^2}{a^2}\Bigr).
+\end{equation}
+For $0<a<1$ the $N$ zeros are real, negative and simple.
+\end{proposition}
+
+\begin{proof}
+Let $\lambda_\pm$ be the eigenvalues of $T$, so that $F=\lambda_+^N+\lambda_-^N$. This vanishes exactly when $\lambda_+=\omega\lambda_-$ for a number $\omega=e^{i\theta}$ with $\omega^N=-1$, and then
+\begin{equation}\label{eq:c-ratio}
+\frac{(\tr T)^2}{\det T}=\frac{(1+\omega)^2}{\omega}=4\cos^2\frac\theta2 .
+\end{equation}
+The admissible angles are $\theta=(2k-1)\pi/N$, and the right side takes the $n$ distinct values $4c_k$. With the trace and the determinant given above, \eqref{eq:c-ratio} becomes $a^2(1+z)^2+4c_k(1-a^2)z=0$, which is the vanishing of the factor $k$ in \eqref{eq:c-F}. The two sides of \eqref{eq:c-F} are polynomials of degree $N$ in $z$ with the same zeros and the same leading coefficient $a^N$. For $0<a<1$ the factor $k$ vanishes at $w=-2-4c_k(1-a^2)/a^2$. These $n$ values are distinct and smaller than $-2$, and each of them gives two distinct negative zeros $z$ and $1/z$. The $N$ zeros are therefore simple, so that the two sides of \eqref{eq:c-F} agree for $0<a<1$ and hence for all $a$.
+\end{proof}
+
+Each factor of \eqref{eq:c-F} defines two curves in the plane of $a$ and $z$ that are graphs over the temperature axis, and the $N$ curves do not meet for $0<a<1$. A single chain therefore has no collisions. That its zeros stay on the negative real axis also follows from the theorem of Heilmann mentioned in Section~\ref{sec:low}.
+
+The formula shows in the simplest case the two limits that are studied below for coupled chains. We write $\beta h=i\pi/2+x$, so that a negative $z$ corresponds to a real $x$. Since $(1-a^2)/a^2=e^{4\beta|J|}-1$, the zeros are
+\begin{equation}\label{eq:c-x}
+\sinh^2x=c_k\bigl(e^{4\beta|J|}-1\bigr).
+\end{equation}
+At high temperature this gives $x=\pm2\sqrt{c_k\,\beta|J|}$ to leading order. The numbers $\pm2\sqrt{c_k}$ are the zeros of the polynomial $Q$ of Theorem~\ref{thm:high} for a ring, and the growth like the square root of the coupling is the general law stated there. At low temperature the zeros are $z=-a^2/(4c_k)$ and their inverses to leading order, so that $h$ approaches $\pm2|J|$, the field at which a spin with two neighbours turns over. The numbers $-1/(4c_k)$ are the zeros of the partition function of the hard-core gas on a ring, which is the pattern found in Section~\ref{sec:edges} for coupled chains. In both limits the zeros of the single chain are distinct. For coupled chains the high-temperature limit is still non-degenerate. At low temperature some of the limits are non-real, and for three or more chains $N$ zeros share one limit. This is where the collisions originate.
+
+
+\section{Zeros at $z=\pm1$ and the discriminant}\label{sec:disc}
+
+Collisions are multiple zeros, and multiple zeros are detected by the discriminant. The spin-flip symmetry, however, has the two fixed points $z=\pm1$, and a zero that reaches one of them meets its own image under $z\mapsto1/z$. Such a coincidence is forced by the symmetry, and it has to be treated separately from the collisions at other points. In this section we show that the discriminant separates the two fixed points from all other multiple zeros, and that the antiferromagnet has no zero at $z=\pm1$ at any positive temperature.
+
+The symmetry reads $F(a,z)=z^{LN}F(a,1/z)$. Since $LN$ is even, there is a polynomial $G(a,w)$ of degree $LN/2$ in $w$ such that
+\begin{equation}\label{eq:d-G}
+F(a,z)=z^{LN/2}\,G\Bigl(a,z+\frac1z\Bigr).
+\end{equation}
+In terms of the field, $w=2\cosh2\beta h$. The fixed points $z=\pm1$ correspond to $w=\pm2$, and a pair of zeros $z$, $1/z$ of $F$ corresponds to one zero $w$ of $G$.
+
+\begin{lemma}\label{lem:d-disc}
+Let $G$ be a polynomial of degree $d\ge1$ and let $P(z)=z^dG(z+1/z)$. The discriminants of $P$ and $G$ are related by
+\begin{equation}\label{eq:d-disc}
+\operatorname{disc}P=G(2)\,G(-2)\,(\operatorname{disc}G)^2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $w_1,\dots,w_d$ be the zeros of $G$ and $c$ its leading coefficient. The zeros of $P$ are the numbers $z_i$ and $1/z_i$ with $z_i+1/z_i=w_i$, and the leading coefficient of $P$ is again $c$. The two zeros that belong to $w_i$ differ by $z_i-1/z_i$, whose square is $w_i^2-4$. For $i\ne j$ the product of the four differences between a zero that belongs to $w_i$ and a zero that belongs to $w_j$ equals $(w_i-w_j)^2$. Hence
+\begin{equation}\label{eq:d-prod}
+\operatorname{disc}P=c^{4d-2}\prod_{i}(w_i^2-4)\prod_{i<j}(w_i-w_j)^4 .
+\end{equation}
+The first product is $G(2)G(-2)/c^2$, and the second is $c^{4-4d}(\operatorname{disc}G)^2$.
+\end{proof}
+
+The factors $G(2)$ and $G(-2)$ vanish when a zero sits at $z=1$ or at $z=-1$, and the last factor vanishes when two zeros meet elsewhere. The next proposition shows that the first two factors play no role at positive temperature.
+
+\begin{proposition}\label{prop:outer}
+Let $L\ge1$ and let $N\ge4$ be even. For $0<a<1$,
+\begin{subequations}\label{eq:d-outer}
+\begin{align}
+G(a,2)&=F(a,1)>0,\\
+G(a,-2)&=(-1)^{LN/2}F(a,-1)>0 .
+\end{align}
+\end{subequations}
+Hence $F(a,\cdot)$ has no zero at $z=\pm1$, and it has a multiple zero if and only if $G(a,\cdot)$ has one.
+\end{proposition}
+
+\begin{proof}
+The first statement holds because all coefficients of $F$ are positive. For the second we expand around infinite temperature. Let $\sigma_i=\pm1$ be the spin at the site $i$ and $\tau=(1-a)/(1+a)$, which lies between $0$ and $1$. A bond between the sites $i$ and $j$ contributes $\frac12(1+a)(1-\tau\sigma_i\sigma_j)$, and at $z=-1$ a site contributes $-\sigma_i$. We expand the product over the bonds into a sum over the sets $B$ of bonds for which the term $-\tau\sigma_i\sigma_j$ is taken. The sum over $\sigma_i$ vanishes unless an odd number of bonds of $B$ meet at $i$, and then it equals $-2$. With $E$ the number of bonds we obtain
+\begin{equation}\label{eq:d-odd}
+F(a,-1)=2^{LN}\Bigl(\frac{1+a}2\Bigr)^{E}\sum_{B}(-\tau)^{|B|},
+\end{equation}
+where the sum is over the sets $B$ in which every site belongs to an odd number of bonds. Because $N$ is even, the lattice consists of two sublattices with $LN/2$ sites each, and every bond joins one to the other. The number of bonds of $B$ is therefore a sum of $LN/2$ odd numbers, one for each site of the first sublattice, and $(-\tau)^{|B|}=(-1)^{LN/2}\tau^{|B|}$ for every term. The sum is not empty, since the bonds that pair the sites $2j-1$ and $2j$ of every chain form such a set.
+\end{proof}
+
+The collisions defined in Section~\ref{ssec:m-coll} are thus zeros of $\operatorname{disc}_wG$, and they lie on the negative real axis away from $z=-1$. By the symmetry, they occur in pairs $z$, $1/z$.
+
+\section{The zeros at low temperature}\label{sec:newton}
+
+The collisions of Section~\ref{sec:low} are found from the fact that all zeros are real at high temperature while some are not real at low temperature. We therefore need the positions of the zeros as $a\to0$. In this limit the partition function is dominated, for each number of up spins, by the configurations with the fewest bonds between equal spins, and the zeros are governed by the Newton polygon of $F$ in the variables $a$ and $z$. We determine the polygon here and the polynomials attached to its edges in Section~\ref{sec:edges}.
+
+Recall that $S$ is the set of up spins and $A(S)$ the number of bonds that join equal spins. A bond joins unequal spins exactly when one of its two ends is in $S$ and the other is not. If $q_v$ denotes the number of neighbours of the site $v$ and $e(S)$ the number of bonds with both ends in $S$, then
+\begin{equation}\label{eq:n-A}
+A(S)=E-\sum_{v\in S}q_v+2e(S),
+\end{equation}
+where $E=(2L-1)N$ is the number of bonds. The sites of the first and the last chain have three neighbours, and for $L\ge3$ the $(L-2)N$ sites of the other chains, which we call interior, have four. We write $n=N/2$ and
+\begin{equation}\label{eq:n-alpha}
+\alpha=(L-2)n .
+\end{equation}
+
+The polygon is determined by the numbers
+\begin{equation}\label{eq:n-cm}
+c_m=\min_{|S|=m}A(S)
+\end{equation}
+for $0\le m\le LN$. They satisfy $c_{LN-m}=c_m$, because $A$ does not change when all spins are flipped.
+
+\begin{proposition}\label{prop:newton}
+Let $L\ge3$ and let $N\ge4$ be even. For $0\le m\le LN$,
+\begin{subequations}\label{eq:n-bounds}
+\begin{align}
+c_m&\ge E-4m,\label{eq:n-b4}\\
+c_m&\ge E-\alpha-3m .\label{eq:n-b3}
+\end{align}
+\end{subequations}
+Equality holds in \eqref{eq:n-b4} for $0\le m\le\alpha$ and in \eqref{eq:n-b3} for $\alpha\le m\le\alpha+N$. For $L=2$ one has $c_m\ge E-3m$, with equality for $0\le m\le N$.
+\end{proposition}
+
+Since $\alpha+N=LN/2$, the proposition and the symmetry determine the lower boundary of the convex hull of the points $(m,c_m)$. For $L\ge3$ it descends with slope $-4$ over the first $\alpha$ steps and with slope $-3$ over the next $N$, reaches the value $c_{LN/2}=0$ of the two N\'eel states, and ascends symmetrically. The slopes are the numbers of neighbours of a site, and the first break point is the largest number of interior up spins no two of which are neighbours.
+
+\begin{proof}
+The bound \eqref{eq:n-b4} follows from \eqref{eq:n-A}, since $q_v\le4$ and $e(S)\ge0$. Equality requires that $S$ consists of interior sites no two of which are neighbours. Such sets exist for every $m\le\alpha$, as subsets of the set of interior sites of one sublattice.
+
+For \eqref{eq:n-b3} let $i$ be the number of interior sites in $S$. Then \eqref{eq:n-A} reads $A(S)=E-3m-(i-2e(S))$, and we have to show that $i-2e(S)\le\alpha$. Let $X$ be the part of $S$ in one chain and $e(X)$ the number of bonds of that chain inside $X$. If $X$ is not the whole chain, $|X|-e(X)$ is the number of its runs of consecutive sites, which is at most $n$, and for the whole chain $|X|-2e(X)=-N$. Hence
+\begin{equation}\label{eq:n-row}
+|X|-2e(X)\le n,
+\end{equation}
+with equality exactly when $X$ is one of the two alternating patterns, that is, the set of even or the set of odd sites. Summing \eqref{eq:n-row} over the $L-2$ interior chains and discarding the other bonds inside $S$ gives the claim.
+
+Equality in \eqref{eq:n-b3} requires that every interior chain carries an alternating pattern and that $S$ contains no bond at all. Neighbouring interior chains then carry opposite patterns, and the up spins of the first and the last chain avoid the neighbours of the interior ones. The $n$ sites that remain available in each of these two chains are not neighbours of each other, so that any $m-\alpha\le N$ of the $2n$ available sites may be added. For $L=2$ every site has three neighbours, \eqref{eq:n-A} gives $A(S)\ge E-3m$, and equality holds for the subsets of one sublattice.
+\end{proof}
+
+\section{The edge polynomials}\label{sec:edges}
+
+The slopes of the Newton polygon give the orders of magnitude of the zeros, which are $a^{4}$ and $a^{3}$ and, by the symmetry, $a^{-3}$ and $a^{-4}$. Their positions on each of these scales are the zeros of a polynomial that collects the configurations for which equality holds in Proposition~\ref{prop:newton}. We compute these polynomials. One of them turns out to have the zero $u=-1$ with multiplicity $N$, and it is this degeneracy that Section~\ref{sec:low} and Appendix~\ref{app:outer} resolve.
+
+For a set of chains we consider the gas of particles on its sites in which two particles may not occupy neighbouring sites, and we denote by $I_M(y)$ its partition function on $M$ coupled chains with activity $y$. This is the gas of hard squares on a lattice that is periodic in one direction and free in the other~\cite{AJJMM}, and $I_M$ is the independence polynomial $I(C_N\times P_M;\,\cdot\,)$ of the lattice, regarded as a graph. We set $I_0=1$.
+
+\begin{theorem}\label{thm:edges}
+Let $N\ge4$ be even. Uniformly on compact sets of the complex plane, as $a\to0$,
+\begin{subequations}\label{eq:e-lim}
+\begin{align}
+a^{-E}F(a,a^4y)&\longrightarrow I_{L-2}(y),\label{eq:e-4}\\
+a^{\alpha-E}F(a,a^3u)&\longrightarrow2u^{\alpha}(1+u)^N\label{eq:e-3}
+\end{align}
+\end{subequations}
+for $L\ge3$, and $a^{-E}F(a,a^3u)\to I_2(u)$ for $L=2$.
+\end{theorem}
+
+\begin{proof}
+By \eqref{eq:n-A} a set $S$ with $i$ interior sites and $j$ sites in the first and the last chain has $A(S)=E-4i-3j+2e(S)$. For $z=a^4y$ its weight is therefore $a^{E+j+2e(S)}y^{|S|}$. In the limit only the sets with $j=0$ and $e(S)=0$ remain, which are the allowed configurations of the lattice gas on the interior chains, and \eqref{eq:e-4} follows.
+
+For $z=a^3u$ the weight is $a^{E-(i-2e(S))}u^{|S|}$, and by the proof of Proposition~\ref{prop:newton} the exponent is at least $E-\alpha$, with equality for the following sets. The interior chains carry one of the two arrangements in which alternating patterns alternate from chain to chain, which contributes $u^\alpha$. In the first and in the last chain, any subset of the $n$ sites that are not neighbours of an interior up spin may be added, and each of the two chains contributes $(1+u)^n$. This gives \eqref{eq:e-3}. For $L=2$ the weight is $a^{E+2e(S)}u^{|S|}$, and the limit is the partition function of the lattice gas on both chains.
+\end{proof}
+
+For $L\ge3$ the polynomial $I_{L-2}$ has degree $\alpha$, leading coefficient $2$ and constant term $1$. Since $F(a,\cdot)$ has degree $LN$ for every $a>0$, Hurwitz's theorem and the two limits account for all zeros when $a$ is small.
+
+\begin{corollary}\label{cor:edges}
+Let $L\ge3$, and let $y_1,\dots,y_\alpha$ be the zeros of $I_{L-2}$. As $a\to0$ the $LN$ zeros of $F(a,\cdot)$ form four groups. There are $\alpha$ zeros $a^4(y_k+o(1))$ and exactly $N$ zeros $a^3(-1+o(1))$, and the remaining $\alpha+N$ zeros are their images under $z\mapsto1/z$. For $L=2$ there are $N$ zeros $a^3(u_k+o(1))$, where the $u_k$ are the zeros of $I_2$, and their images.
+\end{corollary}
+
+In terms of the field the scale $z\sim a^{q}$ is $h=-q|J|$, up to a correction of the order of the temperature, and the image under $z\mapsto1/z$ is $h=q|J|$. The field $q|J|$ is the one at which, at zero temperature, a spin with $q$ antiparallel neighbours turns over. As the temperature tends to zero, the zeros thus approach the saturation fields $\pm4|J|$ of the interior spins and $\pm3|J|$ of the spins of the two outer chains, with an imaginary part that is $\pi k_BT/2$ to leading order for those zeros whose limit $y_k$ or $u=-1$ is negative.
+
+The two groups behave differently. The zeros on the scale $a^4$ have distinct limits whenever the zeros of $I_{L-2}$ are simple, and their reality is decided by the lattice gas on the interior chains, to which we return in Section~\ref{ssec:interior}. The $N$ zeros on the scale $a^3$ all have the same limit $u=-1$. The reason is that at leading order the $N$ available sites of the two outer chains are occupied independently of each other, each with the weight $1+u$. Whether these zeros are real is decided by the corrections to this picture, which are the subject of Sections~\ref{ssec:estimates} and~\ref{ssec:three} and of Appendix~\ref{app:outer}.
+
+
+\section{Low-temperature zeros and the existence of collisions}\label{sec:low}
+
+At high temperature all zeros are real and simple, and real zeros can leave the real axis only by meeting. A single non-real zero at low temperature therefore implies that a collision has taken place in between. In this section we show that there are such zeros whenever two or more chains of even length $N\ge4$ are coupled, and this proves Theorem~\ref{thm:exist}.
+
+By Corollary~\ref{cor:edges} the zeros at low temperature are of two kinds. Those of the interior chains converge to the zeros of a lattice gas, and we show in Section~\ref{ssec:interior} that some of them are non-real as soon as there are two interior chains. This settles four and more chains, and the same argument applies to two chains. For three chains the zeros of the single interior chain are real, and the decision lies with the $N$ zeros of the two outer chains, which share the limit $u=-1$. We resolve this degeneracy in Sections~\ref{ssec:estimates} and~\ref{ssec:three}. Before the general argument we follow all zeros of the smallest lattice from high to low temperature.
+
+The result should be compared with a theorem of Heilmann~\cite{Heil}, for which Ruelle~\cite[Theorem~2.2]{Rue} gave another proof. It concerns lattices composed of groups of mutually neighbouring sites, arranged so that every site belongs to exactly two groups, and it states that a lattice gas with nearest-neighbour repulsion on such a lattice has all its zeros on the negative real axis at every temperature. A single antiferromagnetic chain is of this kind, the groups being its bonds. In the limit of a hard-core repulsion it contains the theorem of Heilmann and Lieb on dimers. Chudnovsky and Seymour~\cite{CS} extended the latter to the hard-core gas on every lattice in which no site has three neighbours that are pairwise not neighbours of each other. As soon as a second chain is coupled to the first, and $N\ge4$, every site has three such neighbours, and these theorems no longer apply. For lattices with a bounded number of neighbours, Jerrum and Patel~\cite{JP} proved that a neighbourhood of the positive real axis is free of zeros if a larger pattern of this kind is excluded. Two coupled chains of any length satisfy their condition. The zeros of the hard-core gas on them therefore stay away from the positive real axis uniformly in the length, although they need not be real.
+
+Lebowitz, Ruelle and Speer~\cite{LRS} found further systems of this type. For the antiferromagnetic chain, for the mean-field antiferromagnet and for a class of lattices built from complete graphs, they proved that the zeros stay on the negative real axis at every temperature. Their results also cover a ladder in which all pairs of spins in each square are coupled equally, so that the ladder has diagonal bonds and rungs of double strength. All its zeros are real and negative at every temperature, in contrast to the ladder without diagonals that is studied here. On the square lattice, too, numerical work on finite lattices of moderate size shows zeros off the axis, both for the Ising model itself~\cite{Kim,KimB,SBDS,AS} and for the gas of hard squares~\cite{AJJMM}, to which it reduces at low temperature near the field $4|J|$. For two or more coupled chains of every even length $N\ge4$ we prove here that some zeros leave the axis.
+
+\subsection{An example}\label{ssec:cube}
+
+Two chains of four sites form a cube, with eight spins and twelve bonds. Summing over the $2^8$ configurations one finds $F(a,z)=z^4G(a,w)$ with $w=z+1/z$ and
+\begin{equation}\label{eq:cubeG}
+\begin{split}
+G(a,w)={}&a^{12}w^4+8a^9w^3+4a^6(4+3a^2-a^6)w^2\\
+&+8a^3(1+3a^2+3a^4-3a^6)w+2(1+15a^4-9a^8+a^{12}).
+\end{split}
+\end{equation}
+Each zero $w<-2$ of $G$ gives two negative zeros $z$ and $1/z$ of $F$.
+
+At infinite temperature $G(1,w)=(w+2)^4$. When the coupling is switched on, the four zeros separate and remain real, in agreement with Theorem~\ref{thm:high}. At low temperature all four zeros $w$ are large and equal $1/z$ up to a small correction, where $z=a^3u$ and
+\begin{equation}\label{eq:cubeI}
+a^{-12}F(a,a^3u)\longrightarrow 1+8u+16u^2+8u^3+2u^4
+\end{equation}
+as $a\to0$. The right side counts the ways to place particles on the corners of the cube so that no two of them are neighbours. Its zeros are $-0.1920$, $-0.4530$ and $-1.6775\pm1.7132\,i$. Two of the four zeros $w$ are therefore non-real at low temperature, and they must have left the real axis at some temperature in between. This temperature can be found from the discriminant of $G$ with respect to $w$, which is
+\begin{equation}\label{eq:cubedisc}
+2^{11}a^{36}(1-a^2)^{12}\bigl(a^{12}+12a^{10}+63a^8+156a^6+135a^4+24a^2-13\bigr).
+\end{equation}
+The last factor has a single zero in $0<a<1$, namely
+\begin{equation}\label{eq:cube}
+a=0.46275\ldots,
+\end{equation}
+which corresponds to $k_BT=2.596\,|J|$. Above this temperature all eight zeros of $F$ are real. At this temperature two zeros $w$ meet, and below it exactly four of the eight zeros of $F$ are non-real, as shown in Figure~\ref{fig:zeros}(b). The rest of this section shows that zeros leave the real axis through a collision, possibly at several temperatures, for every $L\ge2$ and every even $N\ge4$.
+
+\subsection{The zeros of the interior}\label{ssec:interior}
+
+One edge of the Newton polygon has slope $-4$. Its zeros have size $z\sim a^4$ and belong to the interior sites, which have four neighbours. In the limit of low temperature two neighbouring interior spins cannot both be up, and the limits of these zeros are the zeros of the partition function of a hard-core lattice gas on the interior chains, that is, of the independence polynomial $I(C_N\times P_{L-2};\,\cdot\,)$. We show that they are all real for three chains and never all real for more than three.
+
+\begin{lemma}\label{lem:newton}
+Let $\alpha\ge2$ and let $p(y)=\sum_{k=0}^\alpha i_ky^k$ be a real polynomial with $i_\alpha=2$ and $i_{\alpha-1}=2\alpha$. If $i_{\alpha-2}>\alpha(\alpha-1)$, then $p$ has a non-real zero.
+\end{lemma}
+
+\begin{proof}
+The zeros have sum $-\alpha$ and sum of squares $\alpha^2-i_{\alpha-2}<\alpha$. For real zeros the Cauchy--Schwarz inequality would give a sum of squares of at least $\alpha^2/\alpha=\alpha$.
+\end{proof}
+
+\begin{proposition}\label{prop:interior}
+Let $N\ge4$ be even. The independence polynomial $I(C_N\times P_M;\,\cdot\,)$ has only real simple zeros if $M=1$, and it has a non-real zero for every $M\ge2$.
+\end{proposition}
+
+\begin{proof}
+For $M=1$ the lattice is a ring, and the transfer matrix of the gas, with the states empty and occupied, has trace $1$ and determinant $-y$. As in the proof of Proposition~\ref{prop:chain} this gives the zeros $-\frac14\cos^{-2}\bigl((2k-1)\pi/2N\bigr)$ for $k=1,\dots,n$.
+
+Let $M\ge2$ and $\alpha=Mn$. An independent set has at most $n$ elements in each row, with equality only for checkerboard rows. A set with $\alpha$ elements is therefore one of the two checkerboard sets of the lattice, and $i_\alpha=2$. In a set with $\alpha-1$ elements exactly one row is deficient. This row is non-empty and disjoint from a neighbouring checkerboard row, and it must lie in the opposite checkerboard row. As the full rows on its two sides must be compatible with it, the whole set lies in one of the two checkerboard sets. Hence $i_{\alpha-1}=2\alpha$.
+
+The two checkerboard sets have $\alpha(\alpha-1)$ subsets with $\alpha-2$ elements in total, and there is at least one further independent set of this size. Indeed, a site in the first row has three neighbours, and adding it to the opposite checkerboard set while removing these neighbours leaves $\alpha-2$ elements, some in each checkerboard set. So $i_{\alpha-2}>\alpha(\alpha-1)$ and Lemma~\ref{lem:newton} applies.
+\end{proof}
+
+\begin{corollary}\label{lem:two}
+Let $N\ge4$ be even, and let $L=2$ or $L\ge4$. For all sufficiently small $a>0$, $F(a,\cdot)$ has a non-real zero.
+\end{corollary}
+
+\begin{proof}
+For $L\ge4$ the polynomial $I_{L-2}$ has a non-real zero by Proposition~\ref{prop:interior}, and for $L=2$ the same is true of $I_2$. By Theorem~\ref{thm:edges} and Hurwitz's theorem, $F(a,a^4y)$ or $F(a,a^3u)$ then has a non-real zero for all small $a$.
+\end{proof}
+
+For the cube this is the pair of non-real zeros of \eqref{eq:cubeI}. For three chains the interior zeros are those of $I_1$, which are real, and we have to turn to the outer chains.
+
+\subsection{The zeros of the outer chains}\label{ssec:results}
+
+The $L$ chains form the rows of the lattice, and each row is a cycle of $N$ sites, where $N\ge4$ is even and $n=N/2$. The partition function is $F(a,z)=\sum_S a^{A(S)}z^{|S|}$, where $S$ is the set of up spins, $A(S)$ is the number of bonds joining equal spins, and $0<a<1$. Because of the spin-flip symmetry $F(a,z)=z^{LN}F(a,1/z)$, it is enough to follow the zeros that tend to $0$ with $a$. For $L\ge3$ we substitute
+\begin{equation}\label{eq:sub}
+z=a^3u .
+\end{equation}
+By Corollary~\ref{cor:edges}, exactly $N$ zeros of $u\mapsto F(a,a^3u)$ converge to $-1$ as $a\to0$, and the next theorem counts how many of them are real.
+
+\begin{theorem}\label{thm:low}
+Let $L\ge3$ and let $N\ge4$ be even. For all sufficiently small $a>0$, the number of non-real zeros among the $N$ zeros near $u=-1$ is as follows.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em]
+\item If $L=3$, it is $4\lfloor N/6\rfloor$, increased by $2$ when $N\equiv4\pmod 6$.
+\item If $L=4$, it is $N$.
+\item If $L=5$, it is at least $2$.
+\item If $L\ge6$, it is $N-2$ when $L$ is odd and $N\equiv2\pmod4$, and $N$ otherwise.
+\end{enumerate}
+\end{theorem}
+
+The parity in part (iv) has a simple origin. To leading order the two boundary rows act on the zeros independently, and for $N\equiv2\pmod4$ each of them contributes the same real zero, which gives a double zero. It is split by the configurations that connect the two boundaries, the cheapest of which have $n+L-5$ fewer up spins on the interior chains than a perfect antiferromagnetic pattern. Since each missing spin carries a factor $-1$, the sign $(-1)^{n+L-5}=(-1)^L$ decides whether the pair is real.
+
+Part (i) is proved in Sections~\ref{ssec:estimates} and~\ref{ssec:three}. Parts (ii) to (iv) are not needed for Theorem~\ref{thm:exist}, since four and more chains are covered by the zeros of the interior, and their proofs are longer. They are given in Appendix~\ref{app:outer}.
+
+\subsection{Three chains: two estimates}\label{ssec:estimates}
+
+Two effects compete in the splitting of the zeros. Near $u=-1$ an isolated boundary site contributes the small factor $1+u$. Disturbing the antiferromagnetic pattern of the interior chain removes some of these small factors, but it costs powers of $a$. We therefore need two estimates, one for the number of small factors and one for the cost.
+
+We write $X\subseteq\mathbb Z_N$ for the set of up spins in one row and $e(X)$ for the number of bonds of the cycle inside $X$. If $X$ is not empty, its \emph{gaps} are the distances between cyclically consecutive elements, and a row with one element has the single gap $N$. The gaps sum to $N$, their number is $|X|$, and $e(X)$ of them equal $1$. We use two functions of $X$. The first is the cost
+\begin{equation}\label{eq:cost}
+c(X)=n-|X|+2e(X),
+\end{equation}
+and the second, $t(X)$, is the number of gaps congruent to $2$ modulo $3$, with $t=0$ for the empty row. If $X\ne\mathbb Z_N$, the number of runs of $X$ is $|X|-e(X)$, which is at most $n$, while the full row has $c=3n$. Hence $c(X)\ge0$ for every row, and $c(X)=0$ only for the two checkerboard rows.
+
+For three chains there is one interior row. If $X$ is its set of up spins and we sum over the two boundary rows first, we obtain
+\begin{equation}\label{eq:P3}
+P_a(u):=a^{n-E}F(a,a^3u)=\sum_{X\subseteq\mathbb Z_N}b(X)^2D(X),
+\end{equation}
+where $E$ is the number of bonds of the lattice and
+\begin{subequations}\label{eq:weights}
+\begin{align}
+D(X)&=a^{c(X)}u^{|X|},\label{eq:D}\\
+b(X)&=\sum_{Y\subseteq\mathbb Z_N}a^{2e(Y)+2|X\cap Y|}u^{|Y|}.\label{eq:b}
+\end{align}
+\end{subequations}
+To verify this, we note that a configuration with $i$ up spins with four neighbours, $j$ up spins with three neighbours and $e$ bonds between up spins has $A(S)=E-4i-3j+2e$. After the substitution \eqref{eq:sub} its weight is therefore $a^{E-i+2e}u^{i+j}$, and \eqref{eq:P3} follows. The factor $b(X)$ is the sum over one boundary row $Y$, in which an up spin next to an up spin of $X$ costs $a^2$. At low temperature the up spins of $X$ thus cut the boundary row into separate pieces, one for each gap (Figure~\ref{fig:rows}). At $a=0$ only the two checkerboard rows survive, and $P_0(u)=2u^{n}(1+u)^N$.
+
+\begin{figure}[ht]
+\centering
+\includegraphics{fig_rows.pdf}
+\caption{An interior row with gaps $2,2,3,3,2$ and one of the two outer rows next to it, for $N=12$. Filled circles are up spins of the interior row. Up spins of the outer row are suppressed at the crosses, and the gray sites are free. A gap $2$ leaves one free site with the factor $1+u$, which is small near $u=-1$. A gap $3$ leaves two neighbouring free sites with the factor $1+2u$, which is not small.}\label{fig:rows}
+\end{figure}
+
+We study the zeros near $-1$ through
+\begin{equation}\label{eq:scale}
+u=-1+\eps,\quad \eps=s\,a^{\gamma}, % display-ok: short pair of definitions
+\end{equation}
+with $0<\gamma\le1$ and $s$ in a compact subset of $\mathbb C$, and all error terms below are uniform in such $s$. Let $J_m(u)$ be the partition function of a hard-core lattice gas with activity $u$ on an open chain of $m$ sites, that is, the independence polynomial of a path. It satisfies $J_m=J_{m-1}+uJ_{m-2}$ with $J_0=1$ and $J_1=1+u$, and at $u=-1$ its values have period six, namely $1,0,-1,-1,0,1$ for $m=0,\dots,5$. Hence $J_m(-1)=0$ exactly when $m\equiv1\pmod3$, and $J_1(u)=\eps$. The activity $-1$ is a special point of the gas of hard squares as well, where the eigenvalues of the transfer matrix are roots of unity for periodic boundary conditions, as was conjectured in~\cite{FSE} and proved in~\cite{Jon}. Other boundary conditions are treated in~\cite{Bax}.
+
+\begin{lemma}\label{lem:boundary}
+Let $X\ne\emptyset$ have gaps $g_1,\dots,g_k$. Then $b(X)=O(a^{\gamma t(X)})$. If in addition $\gamma<1$ or $t(X)\le1$, then
+\begin{equation}\label{eq:blead}
+b(X)=\prod_{i=1}^kJ_{g_i-1}(u)+o\bigl(a^{\gamma t(X)}\bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We split the sum \eqref{eq:b} according to $V=X\cap Y$. The complement of $X$ consists of paths with $g_i-1$ sites. For fixed $V$ the sum over the rest of $Y$ factorizes over these paths, while $V$ itself contributes $O(a^{2|V|})$. Bonds inside a path are not forbidden but carry $a^2$. For $V=\emptyset$ the path with $m$ sites therefore contributes $J_m(u)+O(a^2)$, which is $O(a^\gamma)$ when $m\equiv1\pmod3$ and $O(1)$ otherwise. It follows that the term $V=\emptyset$ equals the product in \eqref{eq:blead} up to a relative error $O(a^{2-\gamma})$, measured against $a^{\gamma t(X)}$.
+
+An element of $V$ modifies only the two paths next to it and can destroy at most two small factors. The terms with $V\ne\emptyset$ are therefore $O(a^{2|V|-2\gamma|V|+\gamma t(X)})$. This proves the first claim, because $\gamma\le1$. If $\gamma<1$, the exponent exceeds $\gamma t(X)$. If $\gamma=1$ and $t(X)\le1$, at most one small factor can be destroyed in total, and the exponent is at least $2|V|-1+t(X)$.
+\end{proof}
+
+For the empty row the cycle replaces the paths, and we only need $b(\emptyset)=O(1)$.
+
+The cost is additive over gaps, since $n=\frac12\sum g$ gives $c(X)=\sum_g c_g$ with $c_1=\frac32$ and $c_g=\frac12(g-2)$ for $g\ge2$. For $\sigma>0$ we call
+\begin{equation}\label{eq:excess}
+x_\sigma(X)=c(X)+\sigma\,t(X)-\tfrac N6
+\end{equation}
+the excess of $X$. It is the sum over the gaps of the numbers in Table~\ref{tab:excess}, and for the empty row it equals $N/3$.
+
+\begin{table}[ht]
+\centering
+\caption{Contribution of one gap $g$ to the excess $x_\sigma(X)$.}\label{tab:excess}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+$g$ & $1$ & $2$ & $3$ & $4$ & $5$ & $\ge6$\\
+\midrule
+$\sigma=\frac13$ & $\frac43$ & $0$ & $0$ & $\frac13$ & $1$ & $\ge1$\\[2pt]
+$\sigma=\frac12$ & $\frac43$ & $\frac16$ & $0$ & $\frac13$ & $\frac76$ & $\ge1$\\[2pt]
+$\sigma=1$ & $\frac43$ & $\frac23$ & $0$ & $\frac13$ & $\frac53$ & $\ge1$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{lemma}\label{lem:min}
+Write $N=6m+2\ell$ with $\ell\in\{0,1,2\}$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em]
+\item $x_{1/3}(X)\ge0$, with equality exactly when all gaps are $2$ or $3$.
+\item If $\ell=2$, then $x_{1/2}(X)\ge\frac13$, with equality exactly when the gaps other than $3$ are two gaps $2$ or one gap $4$.
+\item If $\ell=1$ and $m\ge1$, then $x_1(X)\ge\frac23$, with equality exactly when the gaps other than $3$ are one gap $2$ or two gaps $4$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Part (i) is read off Table~\ref{tab:excess}. In parts (ii) and (iii) any gap outside $\{2,3,4\}$, and also the empty row, already exceeds the stated bound. Let $X$ therefore have $p$ gaps $2$ and $q$ gaps $4$, all others being $3$. Reducing $N$ modulo $3$ gives $2p+q\equiv2\ell\pmod3$. For $\ell=2$ this means $p+2q\equiv2\pmod3$, and the excess is $\frac16(p+2q)\ge\frac13$, while for $\ell=1$ it means $2p+q\equiv2\pmod3$, and the excess is $\frac13(2p+q)\ge\frac23$. The cases of equality are $(p,q)=(2,0),(0,1)$ and $(p,q)=(1,0),(0,2)$, respectively.
+\end{proof}
+
+At each scale we will write $P_a(-1+s\,a^\gamma)=a^{\kappa}\bigl(Q(s)+o(1)\bigr)$ with a polynomial $Q\not\equiv0$. By Hurwitz's theorem, the zeros of $P_a$ with bounded $s$ then converge to the zeros of $Q$ with multiplicity. Since $P_a$ has real coefficients, a simple real zero of $Q$ is the limit of one real zero, and a non-real zero of $Q$ is the limit of non-real zeros. If $Q$ has degree $N$, every zero near $-1$ is captured, and if $Q$ vanishes at $s=0$ to some order, that many zeros belong to a finer scale and have to be studied there. If the polynomial found at the finer scale has a degree equal to this order and does not vanish at $s=0$, its zeros account for all of them.
+
+\subsection{Three chains: a cubic equation}\label{ssec:three}
+
+We show that the zeros of \eqref{eq:P3} near $-1$ are governed by a cubic equation, from which part (i) of Theorem~\ref{thm:low} follows.
+
+By Lemma~\ref{lem:boundary} the summand is $O(a^{N/6+x_\sigma(X)})$ with $\sigma=2\gamma$. We take $\gamma=\frac16$. By Lemma~\ref{lem:min}(i) only rows with gaps $2$ and $3$ contribute to the leading order $a^{N/6}$. By \eqref{eq:blead} a gap $2$ gives the factor $u\,\eps^2$ and a gap $3$ gives $u\,J_2(u)^2$. In the limit these are $-s^2$ and $-1$ times the appropriate powers of $a$, and with $y=s^2$ we obtain
+\begin{equation}\label{eq:Q3}
+Q(s)=\sum_{X}(-y)^{\#\{g=2\}}(-1)^{\#\{g=3\}}=\lambda_1^N+\lambda_2^N+\lambda_3^N ,
+\end{equation}
+where the sum is over rows with gaps $2$ and $3$, and $\lambda_1,\lambda_2,\lambda_3$ are the roots of
+\begin{equation}\label{eq:cubic}
+\lambda^3+y\lambda+1=0 .
+\end{equation}
+To see the second equality in \eqref{eq:Q3}, consider the directed graph on the vertices $0,1,2$ whose edges $0\to1$ and $1\to2$ have weight $1$, while $1\to0$ has weight $-y$ and $2\to0$ has weight $-1$. The rows in the sum correspond to its closed walks of length $N$, the elements of $X$ being the times at which the walk is at $0$, and the characteristic polynomial of the weighted adjacency matrix is the left side of \eqref{eq:cubic}. This is a small transfer matrix along the chain.
+
+\begin{lemma}\label{lem:cubic}
+Write $N=6m+2\ell$ with $\ell\in\{0,1,2\}$. Then $Q=y^\ell S(y^3)$, where $S$ has degree $m$ and $m$ distinct positive zeros.
+\end{lemma}
+
+\begin{proof}
+A row with gaps $2$ and $3$ has an even number $2j$ of gaps $3$ and then $n-3j$ gaps $2$, and $Q$ is therefore a combination of the powers $y^{n-3j}$ with $0\le j\le m$. All of them occur with non-zero coefficient, because rows with equal $j$ have equal sign. This gives the form $y^\ell S(y^3)$ with $\deg S=m$.
+
+Let $y>0$. The cubic has one real root $-c$ with $c>0$, and the other two are complex conjugate with sum $c$ and product $1/c$, and we may write them as $c^{-1/2}e^{\pm i\theta}$ with $2\cos\theta=c^{3/2}$. Comparing the coefficients of $\lambda$ gives $y=c^{-1}-c^2$. Hence $y$ increases from $0$ to $\infty$ as $\theta$ increases from $\pi/3$ to $\pi/2$, and
+\begin{equation}\label{eq:trig}
+c^{\,n}\,Q=2\cos N\theta+(2\cos\theta)^N .
+\end{equation}
+For $\pi/3<\theta<\pi/2$ the last term lies in $(0,1)$, and at $\theta=k\pi/N$ the right side of \eqref{eq:trig} therefore has the sign $(-1)^k$. This applies to the integers $k$ with $N/3<k<n$, and in the limit $\theta\to\pi/2$ to $k=n$. If $3$ divides $N$, it also applies to the end point $\theta=\pi/3$, where $k=N/3$ is even and the right side equals $3$. Between consecutive values of $k$ there is a zero. In each of the cases $\ell=0,1,2$ this yields at least $m$ zeros $y>0$, hence $m$ distinct positive zeros of $S$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:low}\textup{(i)}]
+Each zero of $S$ gives three values of $y$, one positive and two non-real, and each of these gives two values of $s$. Every zero of $S$ thus accounts for two real and four non-real simple zeros of $Q$. The remaining $2\ell$ zeros of $Q$ are at $s=0$ and must be studied at a finer scale.
+
+Let $\ell=2$ and $\gamma=\frac14$, so that $\sigma=\frac12$. By Lemma~\ref{lem:min}(ii) the leading rows have $2m$ gaps $3$ and either two gaps $2$ or one gap $4$. There are $\frac12N(2m+1)$ rows of the first kind, which have $2m+2$ elements and contribute $s^4$, and $N$ rows of the second, which have $2m+1$ elements and contribute $-1$ since $J_3(-1)^2=1$. Hence
+\begin{equation}\label{eq:Q3b}
+Q(s)=N\Bigl(\frac{2m+1}2\,s^4-1\Bigr),
+\end{equation}
+which has two real and two non-real zeros, all simple.
+
+Let $\ell=1$, so that $m\ge1$, and take $\gamma=\frac12$, $\sigma=1$. By Lemma~\ref{lem:min}(iii) the leading rows have one gap $2$ or two gaps $4$ besides gaps $3$. Their numbers are $N$ and $\frac12N(2m-1)$, their sizes are $2m+1$ and $2m$, and
+\begin{equation}\label{eq:Q3c}
+Q(s)=N\Bigl(\frac{2m-1}2-s^2\Bigr),
+\end{equation}
+which has two simple real zeros. Adding the counts proves the claim.
+\end{proof}
+
+\subsection{Existence of collisions}\label{ssec:exist}
+
+We now combine the low-temperature results with the high-temperature expansion of \HighTSec{}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:exist}]
+The coefficients of $z^0$ and $z^{LN}$ in $F(a,z)$ equal $a^E$. For $a\in(0,1)$ the polynomial $F(a,\cdot)$ therefore has degree $LN$ and $F(a,0)\ne0$, and its zeros depend continuously on $a$. Let $W$ be the set of $a\in(0,1)$ for which $F(a,\cdot)$ has a non-real zero. This set is open, and it contains all small $a$ by Theorem~\ref{thm:low}(i) for $L=3$ and by Corollary~\ref{lem:two} otherwise. By \HighT{} it contains no $a$ close to $1$.
+
+Let $a^*=\sup W$. Then $0<a^*<1$, and $a^*\notin W$ because $W$ is open, so all zeros of $F(a^*,\cdot)$ are real. If they were all simple, the zeros would stay real and simple for $a$ near $a^*$, since non-real zeros occur in conjugate pairs. This contradicts the definition of $a^*$, and $F(a^*,\cdot)$ has a real multiple zero.
+\end{proof}
+
+This multiple zero is a collision in the sense of Section~\ref{ssec:m-coll}, and by \Outer{} it is not at $z=\pm1$. As the zeros of a ferromagnet never collide (Section~\ref{ssec:high-ferro}), the two signs of the coupling behave in opposite ways as soon as two chains are coupled.
+
+\section{High temperature}\label{sec:high}
+
+At infinite temperature the spins are independent, $F(1,z)=(1+z)^{LN}$, and all zeros coincide at $z=-1$. Since the collisions studied in this paper are found by following the zeros down from this point, the first question is how the multiple zero breaks up when the coupling is switched on. The answer was given by Heilmann and Lieb~\cite[Section~V]{HL}. They showed that the Ising partition function turns, in the limit of high temperature, into the partition function of a monomer--dimer system on the same lattice, and they concluded that the zeros of an antiferromagnet all lie on the negative real axis at sufficiently high temperature whenever the lattice has a Hamilton walk, that is, a walk along the bonds that visits every site exactly once. They also pointed out that their argument does not yield a bound, independent of the size of the lattice, on the range of temperatures in which this is true. For coupled chains there is no such bound, as we prove in Theorem~\ref{thm:g-main}. The polynomial that appears in this limit has since become important in combinatorics~\cite{MSS}, monomer--dimer systems on long strips have been studied with random activities~\cite{DK}, and Watanabe~\cite{Wat} used the same limit for the first zero of the ferromagnet.
+
+In this section we state the result of Heilmann and Lieb for our lattice, together with the order of the correction, in the form in which it is used in Sections~\ref{sec:model}, \ref{sec:low} and~\ref{sec:grow}. We then compare the antiferromagnet with the ferromagnet, whose zeros start from the same monomer--dimer system but have a different fate at lower temperature.
+
+\subsection{The monomer--dimer limit}\label{ssec:high-result}
+
+The lattice consists of $L$ chains of $N$ sites. Each chain is closed, and neighbouring chains are coupled site by site, so that there are $E=(2L-1)N$ bonds. A dimer covers a bond and the two sites at its ends. A dimer arrangement is a set of dimers placed so that no site is covered more than once, and the sites that remain uncovered are called monomers. If $Z_d$ is the number of arrangements with $d$ dimers, the monomer--dimer partition function with monomer activity $x$ is $\sum_dZ_dx^{LN-2d}$. As in~\cite{HL} we also need the polynomial
+\begin{equation}\label{eq:h-Q}
+Q(x)=\sum_{d\ge0}(-1)^d\,Z_d\,x^{LN-2d},
+\end{equation}
+which is the same partition function at the imaginary activity $ix$, up to a power of $i$. We write $K=\beta|J|$, so that $a=e^{-2K}$, and
+\begin{equation}\label{eq:h-tau}
+\tau=\tanh K=\frac{1-a}{1+a}.
+\end{equation}
+
+\begin{theorem}\label{thm:high}
+Let $L\ge1$ and let $N\ge4$ be even. The polynomial $Q$ has $LN$ distinct real zeros $x_1<\dots<x_{LN}$. There is a number $a_0<1$ such that, for $a_0<a<1$, all zeros of $F(a,\cdot)$ are real, negative and simple, and they are
+\begin{equation}\label{eq:h-zeros}
+z_j=-\exp\bigl(2\sqrt\tau\,(x_j+O(\tau))\bigr)
+\end{equation}
+for $j=1,\dots,LN$.
+\end{theorem}
+
+Because $z=e^{2\beta h}$, the theorem places the zeros at $\beta h=i\pi/2+\sqrt\tau\,x_j$ to leading order. The imaginary part of the field makes the fugacity negative, while the real part of $h$ is $x_j\sqrt{|J|k_BT}$ at high temperature, where $\tau$ is close to $K$. Sedik, Bhat, Dhar and Shastry~\cite{SBDS} derived the growth of $\ln(-z_j)$ like $\sqrt K$ on an arbitrary lattice from an assumed power series, and they found sum rules for the coefficients. For the lattices studied here, Theorem~\ref{thm:high} identifies the leading coefficients as the zeros of $Q$, up to a constant factor. The zeros of $Q$ come in pairs $\pm x$, and by Theorem~4.3 of~\cite{HL} they satisfy $|x_j|<2\sqrt{q-1}$ if no site has more than $q\ge2$ neighbours. For three or more chains this gives $x_j^2<12$, which is close to the truth when there are many chains, since the largest zero on the infinite square lattice has $x^2\approx11.24$, a numerical value of Gaunt that is quoted in Table~1 of~\cite{HL}.
+
+The number $a_0$ given by this proof depends on $L$ and $N$. The zeros of $Q$ remain in a bounded interval while their number grows with the size of the lattice, so that the distance between neighbours shrinks, and the proof gives real zeros only as long as the correction in \eqref{eq:h-zeros} is smaller than this distance. One might hope that a better argument would remove the dependence on the size. Theorem~\ref{thm:top} does so for two chains, but by Theorem~\ref{thm:g-main} the dependence on the number of chains cannot be removed.
+
+\begin{proof}[Proof of Theorem~\ref{thm:high}]
+We follow~\cite{HL}, with a change of variables suited to $F$. Let $\sigma_i=\pm1$ be the spin at the site $i$. A bond between the sites $i$ and $j$ contributes the factor $\frac12(1+a)(1-\tau\sigma_i\sigma_j)$, which equals $a$ for equal spins and $1$ for opposite spins. For $z=-e^u$ the site $i$ contributes $-\sigma_ie^{u/2}e^{u\sigma_i/2}$. We expand the product over the bonds into a sum over all sets $B$ of bonds, where $B$ consists of those bonds for which the term $-\tau\sigma_i\sigma_j$ is taken. Apart from the factor $-e^{u/2}$, the sum over $\sigma_i$ is then $2\sinh(u/2)$ if the number of bonds of $B$ at the site $i$ is even and $2\cosh(u/2)$ if it is odd. If $|B|$ denotes the number of bonds in $B$ and $o(B)$ the number of sites at which an odd number of them meet, we obtain
+\begin{equation}\label{eq:h-exp}
+\begin{split}
+F(a,-e^{u})={}&\bigl(-2e^{u/2}\bigr)^{LN}\Bigl(\frac{1+a}2\Bigr)^{E}\\
+&\times\sum_{B}(-\tau)^{|B|}\Bigl(\sinh\frac u2\Bigr)^{LN-o(B)}\Bigl(\cosh\frac u2\Bigr)^{o(B)} .
+\end{split}
+\end{equation}
+
+We now put $u=2\sqrt\tau\,x$ and divide the sum in \eqref{eq:h-exp} by $\tau^{LN/2}$. The result is
+\begin{equation}\label{eq:h-Phi}
+\Phi(\tau,x)=\sum_{B}(-1)^{|B|}\,\tau^{\,|B|-o(B)/2}\Bigl(\frac{\sinh\sqrt\tau\,x}{\sqrt\tau}\Bigr)^{LN-o(B)}\bigl(\cosh\sqrt\tau\,x\bigr)^{o(B)} .
+\end{equation}
+The number $o(B)$ is even, and it is at most $2|B|$, with equality exactly when no two bonds of $B$ share a site, that is, when $B$ is a dimer arrangement. The exponent of $\tau$ is therefore a non-negative integer. As $\sinh(\sqrt\tau\,x)/\sqrt\tau$ and $\cosh(\sqrt\tau\,x)$ are entire functions of $\tau$ and $x$, so is $\Phi$, and it is real for real arguments. At $\tau=0$ only the dimer arrangements survive, each uncovered site contributes a factor $x$, and
+\begin{equation}\label{eq:h-limit}
+\Phi(0,x)=Q(x).
+\end{equation}
+
+The zeros of $Q$ are real for every lattice, and they are distinct if the lattice has a Hamilton walk, by Theorem~4.2 of~\cite{HL} and the amendment to it that is given there. Our lattice has one, which runs around the first chain, steps to the neighbouring site of the second chain, runs around that chain, and continues in this way to the last. Hence $Q$ has $LN$ simple real zeros. By the implicit function theorem each of them extends to a function $x_j(\tau)$ that is analytic near $\tau=0$, real for real $\tau$, and satisfies $\Phi(\tau,x_j(\tau))=0$. For small $\tau>0$ these functions take distinct values, so that \eqref{eq:h-exp} provides $LN$ distinct negative zeros $-\exp(2\sqrt\tau\,x_j(\tau))$ of $F(a,\cdot)$. Since $F(a,\cdot)$ has degree $LN$, there are no others, and all of them are simple.
+\end{proof}
+
+The cube of Section~\ref{ssec:cube} may again serve as an illustration. For it
+\begin{equation}\label{eq:h-cube}
+Q(x)=x^8-12x^6+42x^4-44x^2+9 ,
+\end{equation}
+because there are twelve ways to place one dimer on the cube and nine ways to cover it completely. The largest zero is $x=2.5779\ldots$, below the bound $2\sqrt2$. All eight zeros of $F$ start from the zeros of $Q$ as the temperature is lowered from infinity, and they stay on the real axis until two pairs of them collide at the temperature \eqref{eq:cube}.
+
+The hypothesis of a Hamilton walk cannot simply be dropped. The tree with seven sites in which a central site has two neighbours, each of which has two further neighbours, has no Hamilton walk, and for it
+\begin{equation}\label{eq:h-tree}
+Q(x)=x^3(x^2-2)(x^2-4).
+\end{equation}
+Two of the three zeros that coincide at $x=0$ leave the real axis as soon as the coupling is switched on, so that this antiferromagnet has non-real zeros at arbitrarily high temperature. For Cayley trees of increasing size, Peters and Regts~\cite{PR} proved that the zeros accumulate at a non-real point of the unit circle at every temperature above the critical temperature of the tree, and Bencs, Buys, Guerini and Peters~\cite{BBGP} studied these zeros further. For the ferromagnet on Cayley trees the limiting distribution of the zeros was studied in detail by Chio, He, Ji and Roeder~\cite{CHJR}. The coupled chains behave differently, because each finite lattice has only real zeros at high temperature, while by Theorem~\ref{thm:g-main} the highest collision temperature of long chains is unbounded as the number of chains grows.
+
+\subsection{Comparison with the ferromagnet}\label{ssec:high-ferro}
+
+Nothing in the expansion \eqref{eq:h-exp} depends on the sign of the coupling. For $a>1$ equal spins are favoured and the model is a ferromagnet with $a=e^{2\beta|J|}$, so that $\tau=-\tanh\beta|J|$ is negative. The functions $x_j(\tau)$ constructed above are analytic at $\tau=0$ and real on both sides of it. With $\sqrt\tau=i\sqrt{|\tau|}$ the zeros of the ferromagnet at high temperature are therefore
+\begin{equation}\label{eq:h-ferro}
+z_j=-\exp\bigl(2i\sqrt{|\tau|}\,(x_j+O(\tau))\bigr),
+\end{equation}
+and they lie on the unit circle, as the theorem of Lee and Yang~\cite{LY} requires. They are distinct for small $|\tau|$, because the numbers $x_j$ are distinct and bounded. If we write $\beta h=i\pi/2+v$, the antiferromagnet has its zeros at $v=\sqrt{|\tau|}\,x_j$ and the ferromagnet at $v=i\sqrt{|\tau|}\,x_j$, with the same numbers $x_j$ and up to a relative error $O(\tau)$. At high temperature the two sets of zeros thus differ only by a rotation through a right angle in the plane of the complex field.
+
+The resemblance ends when the temperature is lowered. The zeros of the ferromagnet remain on the circle, and Theorem~6.5 of~\cite{HL} implies that they remain distinct at every positive temperature if the lattice is connected, a fact for which Nishimori and Griffiths~\cite{NG} and Sinclair and Srivastava~\cite{SS} gave other proofs. Hou, Jiang and Newman~\cite{HJN} showed more. When a single coupling is increased from zero to infinity, the arcs swept out by two different zeros do not overlap. The zeros of the ferromagnet never collide. The zeros of the antiferromagnet start from the same numbers $x_j$, but as soon as two chains of even length $N\ge4$ are coupled some of them meet at a finite temperature by Theorem~\ref{thm:exist}. For a single chain they stay on the real axis at every temperature~\cite{LRS}.
+
+\section{Two chains}\label{sec:two}
+
+Section~\ref{sec:low} proves that collisions occur for every number of chains, but it does not say at which temperature. For two coupled chains the transfer matrix has size four, and the temperature can be located. The reason is that at one value of the field, $h=|J|+i\pi/(2\beta)$, two eigenvalues have equal modulus at every temperature. We show that this pair dominates the spectrum exactly below the temperature $T^*$ of \eqref{eq:Tstar}, which gives non-real zeros for long chains. At and above $T^*$ we count the sign changes of the partition function on the negative real axis and find that all zeros are real, for every length. At $T^*$ the transfer matrix has an exceptional point. The value $\ln2$ can be understood as the result of a balance between two states, the N\'eel state with its domain walls and the state polarized by the field, in which the same energy $4|J|$ appears twice.
+
+\subsection{The transfer matrix}\label{ssec:two-T}
+
+A rung is the pair of spins, one in each chain, at a given position along the ladder. Its four states are $\downarrow\downarrow$, $\downarrow\uparrow$, $\uparrow\downarrow$ and $\uparrow\uparrow$, and we write a state as $s=(s_1,s_2)$ with $s_k=1$ for an up spin. The transfer matrix from rung $s$ to rung $t$ is
+\begin{equation}\label{eq:T2}
+T_{st}=a^{\ind{t_1=t_2}+\ind{s_1=t_1}+\ind{s_2=t_2}}\,z^{t_1+t_2}.
+\end{equation}
+The first indicator is the rung bond of $t$ and the other two are the leg bonds between the rungs. Each bond joining equal spins thus carries the Boltzmann factor $a=e^{-2\beta|J|}$, which corresponds to the cost $2|J|$ of a frustrated bond, and each up spin carries $z=e^{2\beta h}$. The partition function of the ladder of length $N$ is $F(a,z)=\operatorname{tr}T^N$.
+
+\begin{lemma}\label{lem:T2}
+Let $\mu=(a^2-1)z$ and let $v$ be the row vector with entries $1$ at $\downarrow\uparrow$, $-1$ at $\uparrow\downarrow$ and $0$ elsewhere. Then $vT=\mu v$ and $\det(\lambda-T)=(\lambda-\mu)C(\lambda)$, where
+\begin{equation}\label{eq:C2}
+\begin{split}
+C(\lambda)={}&\lambda^3-\bigl(a^3(1+z^2)+(1+a^2)z\bigr)\lambda^2\\
+&-a^2(1-a^2)z\bigl((1+a^2)z+a(1+z^2)\bigr)\lambda+a^2(1-a^2)^3z^3 .
+\end{split}
+\end{equation}
+Moreover
+\begin{equation}\label{eq:Cmu}
+C(-\mu)=-2a^2(1-a^2)^2z^2(z+a)(az+1).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+All three statements follow by expanding the $4\times4$ determinant, which we carried out by computer algebra with the program \texttt{sec9\_ladder.py} of the supplementary material.
+\end{proof}
+
+The vector $v$ is odd under the exchange of the two chains. Hence $\mu$ is the only eigenvalue of the odd sector and $C$ is the characteristic polynomial of the even sector. Matveev and Shrock~\cite{MS} gave this decomposition for the torus with two rows, where the coupling between the rows is doubled, and in the preprint of their paper also for the ladder. Mandap~\cite{Man} recently used it for the ferromagnet on the torus to determine, for each length, the coupling at which the zeros on the circle reach the points $\pm i$. By \eqref{eq:Cmu}, the even sector contains the eigenvalue $-\mu$ whenever $z=-a$ or $z=-1/a$, at every temperature. Since the two values are exchanged by $z\mapsto1/z$, under which $F(a,z)=z^{2N}F(a,1/z)$, it is enough to consider
+\begin{equation}\label{eq:z0}
+z_0=-\frac1a .
+\end{equation}
+In terms of the field, $z_0=e^{2\beta h}$ means $h=|J|+i\pi/(2\beta)$. The real part of the field equals the coupling, while the imaginary part makes the fugacity negative. At $z_0$ the spectrum is explicit. We put $\mu_0=\mu(z_0)=(1-a^2)/a$ and find
+\begin{subequations}\label{eq:spec0}
+\begin{align}
+\det(\lambda-T)&=(\lambda-\mu_0)(\lambda+\mu_0)\bigl(\lambda^2+a(1-a^2)\lambda-(1-a^2)^2\bigr),\label{eq:spec0a}\\
+\lambda_\pm&=\tfrac12(1-a^2)\bigl(-a\pm\sqrt{a^2+4}\bigr),\label{eq:spec0b}
+\end{align}
+\end{subequations}
+where $\lambda_\pm$ are the roots of the quadratic factor.
+
+\subsection{Non-real zeros below $T^*$}\label{ssec:two-top}
+
+Since $a=e^{-2\beta|J|}$, the temperature \eqref{eq:Tstar} corresponds to $a=1/\sqrt2$, and $T<T^*$ means $a<1/\sqrt2$. For even $N\ge4$ let $a_{\max}(N)$ be the largest $a\in(0,1)$ at which $F(a,\cdot)$ has a real multiple zero, so that $a_{\max}(N)=e^{-2|J|/k_BT_{\max}(2,N)}$.
+
+The proof rests on the spectrum \eqref{eq:spec0}, in which the pair $\pm\mu_0$ has to be compared with the other two eigenvalues.
+
+\begin{lemma}\label{lem:dom}
+If $0<a<1/\sqrt2$, then $\pm\mu_0$ are simple eigenvalues of $T(a,z_0)$ and $|\lambda_\pm|<\mu_0$. If $a=1/\sqrt2$, then $\lambda_-=-\mu_0$.
+\end{lemma}
+
+\begin{proof}
+We have $\mu_0>0$ and $|\lambda_+|<|\lambda_-|=\frac12(1-a^2)\bigl(a+\sqrt{a^2+4}\bigr)$. The inequality $|\lambda_-|<\mu_0$ is equivalent to $a\sqrt{a^2+4}<2-a^2$, where both sides are positive, and squaring gives $8a^2<4$. Equality holds exactly at $a^2=1/2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:top}\textup{(ii)}]
+Fix $a\in(0,1/\sqrt2)$. By Lemma~\ref{lem:dom} and the continuity of the spectrum, there are a disc $D$ around $z_0$ and a number $\rho<1$ with the following properties. On $D$ the eigenvalue $\mu(z)$ and the root $\lambda_s(z)$ of $C$ with $\lambda_s(z_0)=-\mu_0$ are analytic, and the two remaining eigenvalues have modulus at most $\rho|\mu(z)|$. We put $r(z)=-\lambda_s(z)/\mu(z)$. Then $r(z_0)=1$, and differentiating $C(\lambda_s(z))=0$ gives
+\begin{equation}\label{eq:rprime}
+r'(z_0)=\frac{2a^3}{1-2a^2}=:c>0 .
+\end{equation}
+Since $N$ is even, $F(a,z)=\mu(z)^N\bigl(1+r(z)^N+E_N(z)\bigr)$ with $|E_N|\le2\rho^N$ on $D$. For $\zeta$ in a compact set and $N$ large, $z_0+\zeta/N$ lies in $D$, and $N\ln r(z_0+\zeta/N)\to c\zeta$ uniformly. Hence
+\begin{equation}\label{eq:hurwitz}
+\mu(z)^{-N}F\Bigl(a,z_0+\frac \zeta N\Bigr)\longrightarrow1+e^{c\zeta}
+\end{equation}
+uniformly on compact sets, with $z=z_0+\zeta/N$ on the left. As the limit has a simple zero at $\zeta=i\pi/c$, Hurwitz's theorem shows that $F(a,\cdot)$ has a zero $z_N$ with $N(z_N-z_0)\to i\pi/c$ for all large even $N$, and this zero is not real. In the notation of the proof of Theorem~\ref{thm:exist}, $a$ belongs to the set $W$, and $F$ has a real multiple zero at $a^*=\sup W\ge a$. Hence $a_{\max}(N)\ge a$ for all large even $N$.
+\end{proof}
+
+For fixed $k$ the same argument gives zeros at $z_0+i\pi(2k+1)/(cN)+o(1/N)$, which approach $z_0$ perpendicular to the real axis. This is the pattern known from first-order phase transitions, where the zeros are found where two phases have the same weight~\cite{BBCKK}. Below $T^*$ the zeros of long ladders thus accumulate at the field $h=|J|+i\pi/(2\beta)$ from both half-planes. In Figure~\ref{fig:plane} this is the end of the closed curve on the right that is nearer to $\operatorname{Re}h=0$, at $\operatorname{Re}h=|J|$, and the corresponding end of the curve on the left is its image under $z\mapsto1/z$.
+
+\subsection{Real zeros at and above $T^*$}\label{ssec:two-above}
+
+For $T\ge T^*$ we find all zeros on the negative real axis by counting sign changes of $F$, in the way in which the zeros of a single chain were found in Section~\ref{sec:chain}. There the two eigenvalues of the transfer matrix form a complex conjugate pair on a part of the negative real axis, and the zeros are the points at which their phase takes prescribed values. For two chains the same is true of two roots of the cubic $C$, and the question is whether this pair is larger in modulus than the other two eigenvalues. We show that this is the case when $T\ge T^*$.
+
+On the negative real axis we write $z=-t$ with $t>0$ and
+\begin{equation}\label{eq:pdef}
+p=(1-a^2)\,t ,
+\end{equation}
+so that $\mu=p$. The coefficients of $C$ are then real.
+
+\begin{lemma}\label{lem:Cval}
+Let $0<a<1$ and $z=-t$ with $t>0$. Then
+\begin{subequations}\label{eq:Cval}
+\begin{align}
+C(-p)&=2a^2(1-a^2)^2t^2(t-a)(1-at),\label{eq:Cval1}\\
+C(0)&=-a^2(1-a^2)^3t^3,\label{eq:Cval2}\\
+C(a^2p)&=a^2(1-a^2)^3t^2\bigl(a^3t^2-(1-a^4)t+a^3\bigr),\label{eq:Cval3}\\
+C(p)&=2(1-a^2)^3t^3,\label{eq:Cval4}
+\end{align}
+\end{subequations}
+and the product of the three roots of $C$ is $a^2p^3$.
+\end{lemma}
+
+\begin{proof}
+The first identity is \eqref{eq:Cmu}, and the others follow by substitution into \eqref{eq:C2}. The product of the roots is $-C(0)$.
+\end{proof}
+
+\begin{lemma}\label{lem:arc}
+Let $0<a<1$. For $1\le t\le1/a$ all roots of $C$ are real. There are numbers $t_1<t_2$ with $t_1\ge1/a$ such that for $t_1<t<t_2$ the roots of $C$ are a positive number $\lambda_r$ and a pair $re^{\pm i\phi}$ with $0<\phi<\pi$, where $r$ and $\phi$ are continuous in $t$, and
+\begin{subequations}\label{eq:arc}
+\begin{align}
+\phi&\to\pi\quad\text{as }t\to t_1,\\
+\phi&\to0\quad\text{as }t\to t_2 .
+\end{align}
+\end{subequations}
+At $t_1$ and at $t_2$ all roots of $C$ are real.
+\end{lemma}
+
+\begin{proof}
+Let $a<t<1/a$. By Lemma~\ref{lem:Cval}, $C(-p)>0$, $C(0)<0$ and $C(p)>0$, and since the leading coefficient of $C$ is positive, there is a root in each of the intervals $(-\infty,-p)$, $(-p,0)$ and $(0,p)$. At $t=1/a$ the number $-p$ is a root and there is a root in $(0,p)$, so that the third root is real as well.
+
+For every $t>0$ the product of the roots is positive and no root is zero. The number $n(t)$ of roots with negative real part, counted with multiplicity, is therefore $0$ or $2$. At $t=1/a$ one root is negative and one is positive, so that the third is negative and $n(1/a)=2$. For large $t$ we have $C(0)<0$, $C(p)>0$ and $C(2p)<0$, because $C(2p)=-2a^3(1-a^2)^2t^4+O(t^3)$. Then $C$ has three positive roots, and $n(t)=0$.
+
+Let $S$ be the set of $t>1/a$ at which $C$ has a non-real root. It is the set on which the discriminant of $C$, a polynomial in $t$, is negative, and it is therefore a finite union of bounded open intervals. On each interval of the complement of $S$ in $[1/a,\infty)$ the three roots are real, continuous and different from zero, so that $n$ is constant there. Since $n$ equals $2$ on the first of these intervals and $0$ on the last, there is a component $(t_1,t_2)$ of $S$ with $n(t_1)=2$ and $n(t_2)=0$. For $t_1<t<t_2$ the real root is positive, because the product of the roots is positive, and we denote the other two by $re^{\pm i\phi}$. As $t$ tends to $t_1$ or to $t_2$ the pair tends to a real double root, which is negative at $t_1$ and positive at $t_2$. This gives \eqref{eq:arc}.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\includegraphics{fig_phase.pdf}
+\caption{Two chains on the negative real axis, at a temperature above $T^*$ (full lines) and below $T^*$ (broken lines), where $k_BT^*=5.77\,|J|$. (a) The phase $\phi$ of the complex pair of eigenvalues, which falls from $\pi$ to $0$ on the interval of Lemma~\ref{lem:arc}. (b) The ratio of the eigenvalue $p$ to the modulus $r$ of the pair. Above $T^*$ it stays below $1$. Below $T^*$ it exceeds $1$ at the left end of the interval.}\label{fig:phase}
+\end{figure}
+
+\begin{lemma}\label{lem:above}
+Let $a\ge1/\sqrt2$ and $t_1<t<t_2$. Then $r>p$ and $r>\lambda_r$.
+\end{lemma}
+
+\begin{proof}
+Let $g(t)=a^3t^2-(1-a^4)t+a^3$ be the last factor of \eqref{eq:Cval3}. We have
+\begin{subequations}\label{eq:gval}
+\begin{align}
+g(1/a)&=\frac{(2a^2-1)(a^2+1)}a,\\
+g'(1/a)&=a^4+2a^2-1 .
+\end{align}
+\end{subequations}
+For $a^2\ge\frac12$ the first is non-negative and the second is positive. As $g'$ is increasing, $g(t)>0$ for all $t>1/a$, and hence $C(a^2p)>0$ for $t_1<t<t_2$. Since $\lambda_r$ is the only real root of $C$, this means $\lambda_r<a^2p$. The product of the roots is $\lambda_rr^2=a^2p^3$, and therefore $r^2>p^2$. Finally $\lambda_r<a^2p<p<r$.
+\end{proof}
+
+The threshold enters through the first line of \eqref{eq:gval}. The condition $g(1/a)\ge0$ is $2a^2\ge1$, and $1/a$ is the modulus of the field $z_0$ of \eqref{eq:z0}. For $a<1/\sqrt2$ we have $g(1/a)<0$, and the argument gives no bound on the modulus of the pair. In the examples that we computed the pair is then smaller in modulus than $p$ at the left end $t_1$ of its interval, and the count below fails. That zeros leave the real axis for $a<1/\sqrt2$ was proved in Section~\ref{ssec:two-top} by a different argument, which starts from Lemma~\ref{lem:dom}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:top}\textup{(i)}]
+Let $a\ge1/\sqrt2$ and let $N\ge4$ be even. For $z=-t$ with $t_1<t<t_2$ the eigenvalues of $T$ are $p$, $\lambda_r$ and $re^{\pm i\phi}$, so that
+\begin{equation}\label{eq:Fabove}
+F(a,-t)=p^N+\lambda_r^N+2r^N\cos N\phi .
+\end{equation}
+By Lemma~\ref{lem:arc} the phase $\phi$ takes every value between $0$ and $\pi$, as shown in Figure~\ref{fig:phase}(a). For $k=1,\dots,N-1$ let $s_k$ be the largest $t$ in $(t_1,t_2)$ with $\phi(t)=k\pi/N$. Since $\phi\to0$ as $t\to t_2$, the intermediate value theorem gives $s_{N-1}<s_{N-2}<\dots<s_1$. At $s_k$ the last term of \eqref{eq:Fabove} is $2r^N(-1)^k$. By Lemma~\ref{lem:above} we have $p^N+\lambda_r^N<2r^N$, and therefore $F(a,-s_k)$ is negative for odd $k$ and positive for even $k$. At $t_1$ and at $t_2$ all eigenvalues are real, and $F>0$ because $N$ is even. Along
+\begin{equation}\label{eq:chain}
+t_1<s_{N-1}<\dots<s_1<t_2
+\end{equation}
+the sign of $F(a,-t)$ thus changes $N$ times, and $F(a,\cdot)$ has at least $N$ zeros in the interval $(-t_2,-t_1)$. Their images under $z\mapsto1/z$ are $N$ further zeros in $(-1/t_1,-1/t_2)$, and the two intervals are disjoint because $t_1\ge1/a>1$. As $F(a,\cdot)$ has degree $2N$, these are all its zeros, and they are real and simple.
+\end{proof}
+
+By part (i) there is no collision at $a\ge1/\sqrt2$, so that $a_{\max}(N)<1/\sqrt2$ for every even $N\ge4$. By part (ii), $a_{\max}(N)\ge a$ for every $a<1/\sqrt2$ once $N$ is large. Together they give \eqref{eq:m-top}.
+
+Table~\ref{tab:top} lists the highest collision for four lengths, which we computed from the exact transfer matrix by locating the largest $a$ at which two real zeros merge. A certified isolation of all zeros shows that they are all real at $a_{\max}(N)+10^{-5}$ and not all real at $a_{\max}(N)-10^{-5}$. The values approach $1/\sqrt2=0.70711$ from below, as the theorem requires, and $N$ times the deficit lies between $0.74$ and $0.76$ for these lengths.
+
+\begin{table}[ht]
+\centering
+\caption{Highest collision of the ladder of length $N$.}\label{tab:top}
+\begin{tabular}{rcc}
+\toprule
+$N$ & $a_{\max}(N)$ & $N\bigl(1/\sqrt2-a_{\max}(N)\bigr)$\\
+\midrule
+24 & 0.67536 & 0.76\\
+40 & 0.68833 & 0.75\\
+64 & 0.69547 & 0.74\\
+96 & 0.69938 & 0.74\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The origin of the value of \texorpdfstring{$T^*$}{T*}}\label{ssec:two-origin}
+
+One would like to know why the temperature \eqref{eq:Tstar} has such a simple form. At $z_0$ each rung carries the factor of its own bond and its own field. The rungs $\downarrow\uparrow$ and $\uparrow\downarrow$ give $z_0=-1/a$, the rung $\uparrow\uparrow$ gives $az_0^2=1/a$, and $\downarrow\downarrow$ gives $a$. Multiplying the transfer matrix by $-a$, we obtain
+\begin{equation}\label{eq:rungw}
+-aT_{st}(a,z_0)=a^{\ind{s_1=t_1}+\ind{s_2=t_2}}\,\omega(t),
+\end{equation}
+where $\omega$ takes the values $-a^2$, $1$, $1$ and $-1$ on $\downarrow\downarrow$, $\downarrow\uparrow$, $\uparrow\downarrow$ and $\uparrow\uparrow$. The two antiparallel rungs and the polarized rung thus have weights of equal modulus. The reason is that turning the second spin of a rung along the field gains $2|J|$ from the real part of the field and costs $2|J|$ on the rung bond, while the imaginary part only contributes a sign. The rung $\downarrow\downarrow$ is suppressed by $a^2$, and the next proposition shows that the value of $a$ at which a second eigenvalue meets $1-a^2$ does not depend on its weight.
+
+\begin{proposition}\label{prop:dd}
+Let $T_d$ be the matrix \eqref{eq:rungw} with $\omega(\downarrow\downarrow)$ replaced by $-a^2d$ for a complex number $d$. Then
+\begin{equation}\label{eq:Td}
+\det(\lambda-T_d)=\bigl(\lambda^2-(1-a^2)^2\bigr)\bigl(\lambda^2-a^2(1-a^2d)\lambda-a^2d(1-a^2)^2\bigr).
+\end{equation}
+If $a^2d\ne1$, then $\lambda=1-a^2$ is a double root if and only if $a^2=1/2$. For $d=0$ the eigenvalues are $0$, $a^2$ and $\pm(1-a^2)$.
+\end{proposition}
+
+\begin{proof}
+The factorization follows by expansion, and the program \texttt{sec9\_ladder.py} checks it. The second factor takes the value $(1-a^2)(1-2a^2)(1-a^2d)$ at $\lambda=1-a^2$.
+\end{proof}
+
+The case $d=1$ is the ladder itself. For $d=0$ the spectrum is explicit, and each eigenvalue has a simple meaning. The eigenvalues $\pm(1-a^2)$ belong to the N\'eel pair. The odd eigenvector is supported on the two N\'eel rungs $\downarrow\uparrow$ and $\uparrow\downarrow$. Advancing the N\'eel pattern by one rung has weight $1$, whereas repeating a N\'eel rung creates a domain wall with two frustrated leg bonds and weight $a^2$, and in the odd combination the two contributions enter with opposite signs. The even eigenvector for $1-a^2$ has the same N\'eel rungs together with a component on $\uparrow\uparrow$. The eigenvalue $a^2$, on the other hand, has a left eigenvector proportional to $(0,-a,-a,1)$, whose largest entry belongs to the polarized rung. Compared with the N\'eel state, each polarized rung frustrates two leg bonds, at a cost of $4|J|$. The threshold $a^2=1-a^2$ reads
+\begin{equation}\label{eq:balance}
+e^{-4|J|/k_BT^*}=1-e^{-4|J|/k_BT^*}.
+\end{equation}
+In words, the weight per rung of the polarized state equals the weight of the N\'eel state reduced by its domain walls. Because both corrections involve the same energy $4|J|$, both sides of \eqref{eq:balance} equal $\frac12$, and this is the origin of the factor $\ln2$ in \eqref{eq:Tstar}. The rung $\downarrow\downarrow$ is absent from both states, which is consistent with Proposition~\ref{prop:dd}, by which the coincidence at $a^2=\frac12$ occurs for every value of its weight.
+
+\subsection{An exceptional point}\label{ssec:two-ep}
+
+At $a=1/\sqrt2$ we have $z_0=-\sqrt2$ and $\mu_0=1/\sqrt2$. By Lemma~\ref{lem:dom} the eigenvalue $-\mu_0$ is then a double root of \eqref{eq:spec0a}, and the exact computation gives
+\begin{equation}\label{eq:rank}
+\operatorname{rank}\bigl(T+\mu_0\bigr)=3 .
+\end{equation}
+The double eigenvalue therefore forms a single Jordan block of size two. In the language of non-Hermitian physics, the transfer matrix at the field $z_0$ has an exceptional point at $T^*$, and its eigenvalue $-\mu_0$ lies on the circle $|\lambda|=\mu_0$ that carries the dominant eigenvalue. For ferromagnetic chains in an imaginary field the two leading eigenvalues of the transfer matrix merge at the Yang--Lee edge singularity~\cite{Fis,FisB}. In non-Hermitian quantum models this singularity is an exceptional point of the Hamiltonian~\cite{MNU,LuSS}, and it has been observed with single photons~\cite{Gao}. For two antiferromagnetic chains the exceptional point lies at the field $h=|J|+i\pi/(2\beta)$, which has a non-zero real part. Below $T^*$ the eigenvalue $\lambda_-$ lies strictly inside this circle, and above $T^*$ it lies outside, so that the pair $\pm\mu_0$ no longer dominates at $z_0$.
+
+\subsection{More than two chains}\label{ssec:two-more}
+
+The count in the proof of Theorem~\ref{thm:top}(i) does not depend on the number of chains. It only requires that complex conjugate pairs of eigenvalues dominate on enough of the negative real axis. We state this as a criterion.
+
+\begin{proposition}\label{prop:crit}
+Let $L\ge2$ and $0<a<1$, and consider the transfer matrix \eqref{eq:m-T} at $z=-e^{u}$ with $u\ge0$. Suppose that there are disjoint intervals $[u_1^-,u_1^+],\dots,[u_m^-,u_m^+]$ in $[0,\infty)$ and a number $q<1$ with the following properties.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em]
+\item For $u_j^-<u<u_j^+$ there is a pair of non-real eigenvalues $re^{\pm i\phi}$ with $0<\phi<\pi$, and $r$ and $\phi$ extend continuously to $[u_j^-,u_j^+]$.
+\item For $u_j^-\le u\le u_j^+$ all other eigenvalues have modulus at most $qr$.
+\item At the ends of each interval $\phi$ equals $0$ or $\pi$, except that $\phi(u_1^-)=\pi/2$ is allowed if $u_1^-=0$.
+\item The total change of the phase is
+\begin{equation}\label{eq:sweep}
+\sum_{j=1}^{m}\bigl|\phi(u_j^+)-\phi(u_j^-)\bigr|=\frac{L\pi}2 .
+\end{equation}
+\end{enumerate}
+Then all zeros of $F(a,\cdot)$ are real and simple for every even $N$ with $(2^L-2)q^N<2$.
+\end{proposition}
+
+\begin{proof}
+Fix $j$ and such an $N$. The numbers $N\phi(u_j^-)/\pi$ and $N\phi(u_j^+)/\pi$ are integers, and for every integer $k$ between them we choose a point $v_k$ in $[u_j^-,u_j^+]$ with $\phi(v_k)=k\pi/N$, namely the largest one. As in the proof of Theorem~\ref{thm:top}(i), these points are ordered in the same way as the numbers $k$ or in the opposite way. At $v_k$ the pair contributes $2r^N(-1)^k$ to $F=\tr T^N$, also at the ends of the interval, where it is a real double eigenvalue or the pair $\pm ir$. The other $2^L-2$ eigenvalues contribute at most $(2^L-2)q^Nr^N$ in modulus, which is less than $2r^N$. Hence $F$ has the sign $(-1)^k$ at $v_k$, and it has at least $N|\phi(u_j^+)-\phi(u_j^-)|/\pi$ zeros with $u_j^-<u<u_j^+$. By \eqref{eq:sweep} this gives $LN/2$ zeros $z<-1$. Their images under $z\mapsto1/z$ are $LN/2$ further zeros, and $F(a,\cdot)$ has degree $LN$.
+\end{proof}
+
+For two chains and $T\ge T^*$ this is the count of Section~\ref{ssec:two-above}, with the single interval of Lemma~\ref{lem:arc}. There Lemma~\ref{lem:above} takes the place of hypothesis (b) and gives the conclusion for all $N$. For three to six chains we examined the hypotheses by numerical diagonalization. We found that they hold at every temperature that we tried above the threshold $T^*(L)$ of Remark~\ref{rem:more} below, with $\lceil L/2\rceil$ intervals. For even $L$ the phase runs through $\pi$ on each of the $L/2$ intervals. For odd $L$ the first interval begins at $u=0$, where the pair is $\pm ir$, and the phase runs through $\pi/2$ there and through $\pi$ on the other intervals. Table~\ref{tab:crit} gives the values of $q$. At the temperatures below the threshold that we tried the hypotheses fail, because another eigenvalue reaches the modulus of the pair or the phase does not begin at $0$ or $\pi$.
+
+\begin{table}[ht]
+\centering
+\caption{The number $m$ of intervals and the ratio $q$ of Proposition~\ref{prop:crit} at three values of $a$ above its value $a_L$ at the threshold $T^*(L)$ of Remark~\ref{rem:more}.}\label{tab:crit}
+\begin{tabular}{ccccc}
+\toprule
+$L$ & $m$ & $a=a_L+0.01$ & $a=a_L+0.05$ & $a=0.97$\\
+\midrule
+3 & 2 & 0.984 & 0.930 & 0.710\\
+4 & 2 & 0.990 & 0.952 & 0.877\\
+5 & 3 & 0.977 & 0.909 & 0.735\\
+6 & 3 & 0.990 & 0.952 & 0.917\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{conjecture}\label{conj:crit}
+For every $L\ge3$ the threshold $T^*(L)$ defined in Remark~\ref{rem:more} is finite, and for every $T>T^*(L)$ the hypotheses of Proposition~\ref{prop:crit} hold. Hence at every such temperature all zeros are real and simple for all sufficiently long chains of even length.
+\end{conjecture}
+
+For two chains the hypotheses reduce to the sign of one quadratic polynomial at one point, which is why the threshold has a closed form. For more chains we know the thresholds only numerically, and we have no proof of the conjecture.
+
+\begin{remark}\label{rem:more}
+The exceptional point of Section~\ref{ssec:two-ep} has an analogue for four and six chains, although the thresholds are then not available in closed form. On the negative real axis, in the cases that we computed, the eigenvalue of largest modulus is determined up to complex conjugation except at isolated fields, and we take it with non-negative imaginary part. We define the threshold $T^*(L)$ as the supremum of the temperatures at which this eigenvalue is a discontinuous function of the field. Where it jumps, two different eigenvalues exchange the largest modulus, the curve on which their moduli agree crosses the real axis, and by \eqref{eq:g-mu} zeros of long chains accumulate on this curve. For two, four and six chains the dominant eigenvalue changes its sign at the jump. For four chains we computed the characteristic polynomials of both sectors exactly and then solved numerically, to $200$ digits, the three equations that ask for a double root in the even sector and an eigenvalue of opposite sign and equal modulus in the odd sector. A second solver, which works with the numerical spectrum, gave the same value to $40$ digits, and for six chains we used this second solver at $50$ digits. The thresholds are $a=0.8317130648\ldots$ and $a=0.8794419016\ldots$, that is, $k_BT^*/|J|=10.8538$ and $15.5681$. In both cases we find numerically that the double eigenvalue is a Jordan block. At the field of the jump, the smallest singular value of the matrix \eqref{eq:m-T} minus the double eigenvalue vanishes to working precision, and the next one is $0.068$ times the modulus of the eigenvalue for four chains and $0.0055$ times for six.
+
+For an odd number of chains the dominant eigenvalue jumps instead from one pair of complex conjugate eigenvalues to another. The difference can be seen at low temperature, where the two dominant eigenvalues $\pm\lambda$ are carried by the N\'eel columns and $\lambda^2$ is a positive multiple of $z^L$. On the negative real axis this gives a real pair $\pm r$ for even $L$ and a pair $\pm ir$ for odd $L$. For three chains the threshold is $a=0.655083\ldots$, where the moduli of two complex pairs become equal at a single value of the field and the two curves of moduli are tangent. For five chains it is also a tangency, at $a=0.763924\ldots$, but it lies just above an exceptional point at $a=0.763744\ldots$, at which two eigenvalues in the upper half plane coincide. For seven chains we find that the threshold is itself an exceptional point, as it is for four and six chains. For nine, eleven and thirteen chains we computed the corresponding exceptional point. The values for odd numbers were computed in double precision. Section~\ref{sec:open} returns to these thresholds.
+\end{remark}
+
+\section{The growth of the collision temperature with the number of chains}\label{sec:grow}
+
+Section~\ref{sec:two} locates the highest collision of two chains at a finite temperature in the limit of long chains, and one may ask what happens to this temperature when more chains are coupled. It could remain bounded, as one might expect from the finite critical temperature of the square lattice. We prove that this is not the case, and that the highest collision temperature of long chains grows at least like $L/\ln L$ with the number $L$ of chains.
+
+\subsection{Outline of the proof}\label{ssec:grow-result}
+
+We prove Theorem~\ref{thm:g-main}. In this section we write $K=\beta|J|$, so that $a=e^{-2K}$, and $F_N(z)=\tr T(z)^N$ for the polynomial \eqref{eq:m-F}, where $T(z)$ is the transfer matrix \eqref{eq:m-T} of $L$ chains.
+
+By \HighT{} all zeros of $F_N$ are real and simple at sufficiently high temperature for fixed $L$ and $N$. Non-real zeros at temperature $T$ therefore imply a collision at some temperature above $T$, as shown in Section~\ref{ssec:m-coll}, and part (ii) follows from the existence of such zeros at a temperature that increases with $L$. By part (i), at each fixed temperature above $T_c$ the zeros of long chains are not confined to the real axis once the number of chains is large enough.
+
+Numerical work points in the same direction. At twice the critical temperature a small fraction of the zeros is found off the negative real axis, though close to it, in a numerical linked cluster expansion with clusters of up to $256$ sites~\cite{AS}. In an imaginary field $i\theta/(2\beta)$ the critical temperature of the antiferromagnet on the square lattice increases with $\theta$~\cite{MS,ACFR,Krc}, and it is infinite at $\theta=\pi$~\cite{MS,Krc}.
+
+The proof compares two values of the field. At $z=1$ the model is the Ising model in zero field, and for $T>T_c$ the two largest eigenvalues of $T$ are separated by a gap that is bounded below independently of $L$. At $z=-1$ the model reduces to free fermions, and Lee and Yang~\cite{LY} gave the free energy of the square lattice at this field, see also~\cite{MW}. For even $L$ the moduli of the two largest eigenvalues differ there by a factor of at least $1-O(e^{-KL})$. For odd $L$ they are equal, and when the field leaves this point along the unit circle they separate at a rate that is $O(e^{-KL})$ up to powers of $L$. If the limiting distribution of the zeros were carried by the negative real axis, the logarithm of the ratio of the two moduli would be a non-negative superharmonic function on a plane cut along the negative axis, and such a function cannot be of order one at $z=1$ and exponentially small near $z=-1$. Section~\ref{ssec:g-limit} identifies the limiting distribution, and the argument is carried out for even $L$ in Section~\ref{sec:g-even} and for odd $L$ in Section~\ref{sec:g-odd}.
+
+\subsection{The transfer matrix at $z=\pm1$}
+
+In this section we write the transfer matrix at the two fields in terms of free fermions and establish the gap at $z=1$. Let $X_j$ and $Z_j$ be the Pauli matrices of site $j$, let $P_X=\prod_jX_j$ and $P_Z=\prod_jZ_j$, and define $\Ks$ by $\tanh\Ks=e^{-2K}$. Since $a+X=\sqrt{1-a^2}\,Xe^{\Ks X}$, the bond factors along the chains give $P_X\exp(\Ks\sum_jX_j)$ up to a constant. Put
+\begin{subequations}\label{eq:g-DB}
+\begin{align}
+D&=\exp\Bigl(\tfrac12\Ks\sum_{j=1}^{L}X_j\Bigr),\\
+B&=\exp\Bigl(-K\sum_{j=1}^{L-1}Z_jZ_{j+1}\Bigr),\\
+A&=\sum_{j=1}^{L}Z_je^{\Ks X_j}.
+\end{align}
+\end{subequations}
+
+\begin{lemma}\label{lem:g-herm}
+For every complex $u$, the matrix $e^{-uL/2}T(e^{u})$ is similar to a multiple of $H_1e^{uA/2}$, and $e^{-uL/2}T(-e^{u})$ to a multiple of $H_{-1}e^{uA/2}$, with factors that do not depend on $u$. Here
+\begin{subequations}\label{eq:g-H}
+\begin{align}
+H_1&=P_XDBD,\\
+H_{-1}&=P_XDBP_ZD
+\end{align}
+\end{subequations}
+satisfy $H_1^\dagger=H_1$ and $H_{-1}^\dagger=(-1)^LH_{-1}$, and $\|A\|\le Le^{\Ks}$.
+\end{lemma}
+
+\begin{proof}
+With $Z=1$ for an up spin, $z^{n(s')}$ is $e^{uL/2}\exp(\frac u2\sum_jZ_j)$ for $z=e^u$, and there is an additional factor $(-1)^LP_Z$ for $z=-e^u$. This gives $T(e^u)\propto P_XD^2B\exp(\frac u2\sum_jZ_j)$. Conjugation by $D$ moves one factor $D$ to the right, and $D^{-1}Z_jD=Z_je^{\Ks X_j}$ because $X_j$ and $Z_j$ anticommute. The norm of $Z_je^{\Ks X_j}$ is $e^{\Ks}$. The two relations follow because $P_X$ commutes with $D$ and with $B$, because $P_XP_Z=(-1)^LP_ZP_X$, and because $BP_Z$ is Hermitian, its factors being diagonal.
+\end{proof}
+
+Conjugation by either matrix acts linearly on the $2L$ Majorana operators
+\begin{subequations}\label{eq:g-maj}
+\begin{align}
+x_j&=\Bigl(\prod_{i<j}X_i\Bigr)Z_j,\\
+y_j&=iX_jx_j .
+\end{align}
+\end{subequations}
+Since $X_j=ix_jy_j$ and $Z_jZ_{j+1}=iy_jx_{j+1}$, the matrices $D$ and $B$ are exponentials of quadratic forms in these operators. By Lemma~\ref{lem:g-herm} the matrices $H_{\pm1}$ are normal, and $H_{\pm1}^\dagger H_{\pm1}$ equals $H_{\pm1}^2$ up to a sign. Because $P_ZDP_Z=D^{-1}$, this positive matrix is $(DBD)^2$ for $H_1$ and $DBD^{-2}BD$ for $H_{-1}$. As a positive product of such exponentials it is a multiple of the exponential of a Hermitian quadratic form~\cite{SML}. Conjugation by it is given by a positive Hermitian matrix with eigenvalues $e^{\pm2e_1},\dots,e^{\pm2e_L}$, $e_k\ge0$, and its own eigenvalues are the products of $e^{\pm e_k}$ over $k$, up to a common factor. As $H_{\pm1}$ is normal, its $2^L$ eigenvalues therefore have moduli
+\begin{equation}\label{eq:g-levels}
+\Lambda\exp\Bigl(-\sum_{k=1}^{L}\nu_ke_k\Bigr),
+\end{equation}
+where $\nu_k\in\{0,1\}$, and $\Lambda$ is the largest of them.
+
+\begin{lemma}\label{lem:g-zero}
+Let $T>T_c$. The two largest moduli of the eigenvalues of $H_1$ have a ratio of at least $e^{m}$ with $m=2(\Ks-K)>0$.
+\end{lemma}
+
+\begin{proof}
+Since $P_X$ commutes with $DBD$ and $P_X^2=1$, the eigenvalues of $H_1$ and of $DBD$ have the same moduli. On the Majorana operators, $DBD$ acts by $R_1^{1/2}R_2R_1^{1/2}$ with positive Hermitian matrices $R_1$ and $R_2$, where the eigenvalues of $R_1$ are $e^{2\Ks}$ and $e^{-2\Ks}$, and those of $R_2$ lie in $[e^{-2K},e^{2K}]$. The product has the same eigenvalues as $R_2^{1/2}R_1R_2^{1/2}$, and by Ostrowski's theorem~\cite{HJ} each of them is an eigenvalue of $R_1$ times a number in $[e^{-2K},e^{2K}]$. Hence $e_k\ge2\Ks-2K$ for every $k$, and the condition $\Ks>K$ is $T>T_c$.
+\end{proof}
+
+\subsection{The exponentially small splitting at $z=-1$}
+
+At $z=-1$ the lowest excitation energy is exponentially small in the number of chains for even $L$ and vanishes for odd $L$, and this is the property on which the proof depends. We use $S=\sinh2K$, $C=\cosh2K$ and $\tau=\tanh K$, so that $\tau S=C-1$.
+
+\begin{lemma}\label{lem:g-sec}
+For every $L$ the action of $H_{-1}$ on the Majorana operators has simple eigenvalues. Let $L$ be even, $\epsilon=\pm1$, $e\ge0$ and $\sinh^2e=S^2+\sin^2k$, where $k$ may be complex. Then $-\epsilon e^{\pm e}$ is an eigenvalue if and only if
+\begin{subequations}\label{eq:g-sec}
+\begin{align}
+V_\epsilon(e)\sin(Lk)&=2\tau\sin((L-2)k),\label{eq:g-seca}\\
+V_\epsilon(e)&=-4S\cosh^2e-4\epsilon C(C-1)\cosh e+4CS+2\tau .\label{eq:g-secb}
+\end{align}
+\end{subequations}
+Where $\sin2k=0$, both sides of \eqref{eq:g-seca} are divided by $\sin 2k$.
+\end{lemma}
+
+\begin{proof}
+Up to a similarity, the action is $-R_A\sigma R_B$ in the notation of Appendix~\ref{app:sec}. Here $R_A$ mixes $x_j$ and $y_j$ through $\cosh2\Ks=C/S$ and $\sinh2\Ks=1/S$, $R_B$ mixes $y_j$ and $x_{j+1}$ through $C$ and $S$, and $\sigma$ multiplies $x_j$ by $(-1)^{j-1}$ and $y_j$ by $(-1)^{j}$. The eigenvalue equation $\sigma R_B\psi=\lambda R_A^{-1}\psi$ is a recursion from site to site, whose solution is fixed by the $x_1$ component of $\psi$, and every eigenvalue is therefore geometrically simple. With respect to the inner product $\tr(\phi^\dagger\psi)$ of two operators $\phi$ and $\psi$, the adjoint of conjugation by $H_{-1}$ is conjugation by $H_{-1}^\dagger$. As $H_{-1}^\dagger=\pm H_{-1}$, the action is Hermitian, and the eigenvalues are real and simple. The recursion has a solution for every $\lambda$, and this solution is an eigenvector if and only if one linear expression at the last site vanishes. The transfer matrix $M$ of two consecutive sites satisfies
+\begin{subequations}\label{eq:g-M}
+\begin{align}
+\det M&=1,\\
+\tr M&=4S^2+4-\lambda^2-\lambda^{-2}.
+\end{align}
+\end{subequations}
+The trace is $2\cos2k$ for $\lambda=\epsilon e^{\pm e}$. By the Cayley--Hamilton theorem the expression at the last site is a combination of its values for $L=0$ and $L=2$ with coefficients $-\sin((L-2)k)/\sin2k$ and $\sin(Lk)/\sin2k$. These values are proportional to $2\tau$ and $V_\epsilon(e)$, as the computation in Appendix~\ref{app:sec} shows.
+\end{proof}
+
+\begin{lemma}\label{lem:g-small}
+Fix $K>0$. For every sufficiently large even $L$ exactly one of the energies $e_1,\dots,e_L$ is smaller than $K$. This energy, denoted $e_0$, satisfies
+\begin{equation}\label{eq:g-e0}
+0<e_0\le\Bigl(\frac{2\tau C}{e^{2KL}-1}\Bigr)^{1/2}.
+\end{equation}
+The same holds for $K\to0$ and $L\to\infty$ as long as $KL\ge2\ln L$.
+\end{lemma}
+
+\begin{proof}
+An energy $e<K$ requires $k=iq$ with $q>0$ and $\sinh^2q=S^2-\sinh^2e$. Then $\sinh^2q\ge\sinh^22K-\sinh^2K\ge3\sinh^2K$, so $K\le q\le2K$. We write $x=\cosh e$ and use the identity
+\begin{equation}\label{eq:g-ratio}
+\frac{\sinh((L-2)q)}{\sinh(Lq)}=e^{-2q}-\frac{2\sinh2q}{e^{2Lq}-1}.
+\end{equation}
+Equation \eqref{eq:g-seca} becomes
+\begin{equation}\label{eq:g-Psi}
+\Psi_\epsilon(x)+\frac{4\tau\sinh2q}{e^{2Lq}-1}=0,
+\end{equation}
+where $\Psi_\epsilon(x)=V_\epsilon(e)-2\tau e^{-2q}$.
+
+Let $\epsilon=-1$. On $1\le x\le C$ the function $V_{-1}$ is concave in $x$. At $x=1$ it equals $4(C-1)e^{2K}+2\tau$, and at $x=C$ it equals $4C(C-1)(C-S)+2\tau$. Both values exceed $2\tau$, so $\Psi_{-1}>0$ and \eqref{eq:g-Psi} has no solution.
+
+Let $\epsilon=1$. At $x=1$ we have $q=2K$, and $\tau S=C-1$ gives $\Psi_1(1)=0$. Moreover
+\begin{equation}\label{eq:g-dPsi}
+\Psi_1'(x)=-8Sx-4C(C-1)-\frac{8\tau xe^{-2q}}{\sinh2q}\le-8S,
+\end{equation}
+so that $\Psi_1(x)\le-8S(x-1)$. A solution of \eqref{eq:g-Psi} with $e<K$ thus satisfies
+\begin{equation}\label{eq:g-xbound}
+8S(x-1)\le\frac{4\tau\sinh4K}{e^{2KL}-1}=\frac{8\tau SC}{e^{2KL}-1},
+\end{equation}
+and \eqref{eq:g-e0} follows from $e^2/2\le x-1$.
+
+It remains to count the solutions. On $1\le x\le\cosh K$ the second term of \eqref{eq:g-Psi} and its derivative in $x$ are $O(Le^{-2KL})$, and for large $L$ the left side of \eqref{eq:g-Psi} is therefore strictly decreasing. It is positive at $x=1$ and negative at $x=\cosh K$, where $\Psi_1\le-8S(\cosh K-1)$. For $K\to0$ this value is of order $K^3$ and the derivative bound is of order $K$, while the second term and its derivative are $O(K^2e^{-2KL})$ and $O(Le^{-2KL})$. The argument therefore holds when $KL\ge2\ln L$. There is thus exactly one solution, and by Lemma~\ref{lem:g-sec} it belongs to exactly one energy.
+\end{proof}
+
+\begin{lemma}\label{lem:g-sign}
+Let $L$ be even and large as in Lemma~\ref{lem:g-small}. The two eigenvalues of $H_{-1}$ of largest modulus are simple, have opposite signs, and have moduli $\Lambda$ and $\Lambda e^{-e_0}$. All others have modulus at most $\Lambda e^{-K}$.
+\end{lemma}
+
+\begin{proof}
+The moduli follow from \eqref{eq:g-levels} and Lemma~\ref{lem:g-small}. For the signs we use the basis in which every $X_j$ is diagonal, and in which $D$ is diagonal and positive. The operator $BP_Z$ has non-zero matrix elements between all pairs of configurations with the same value $p$ of $P_X$. To see this we write $B$ as the product of the factors $\cosh K-\sinh K\,Z_jZ_{j+1}$ and expand. In this basis $Z_j$ reverses the entry of a configuration at the site $j$. A product of operators $Z_jZ_{j+1}$ over a set of bonds reverses the sites that lie on an odd number of these bonds, and together with $P_Z$ it reverses a set $\Delta$ if these sites are the ones outside $\Delta$. Their number is even, and the set of bonds is then unique. It joins the first site outside $\Delta$ to the second, the third to the fourth, and so on. If the two configurations differ on $\Delta$, the element is therefore a product of $\cosh K$ and $-\sinh K$, with one factor $-\sinh K$ for each of these bonds. The number of the bonds is a sum of differences of positions. It has the parity of the sum of all positions outside $\Delta$, which is the parity of the number of odd sites outside $\Delta$. There are $L/2$ odd sites, and the number of odd sites in $\Delta$ has the parity of $\nu(s)+\nu(s')$, where $\nu(s)$ is the number of odd sites at which the configuration $s$ has $X_j=-1$. The sign of the element is thus $(-1)^{L/2}(-1)^{\nu(s)}(-1)^{\nu(s')}$. In the sector $P_X=p$ the matrix $p(-1)^{L/2}H_{-1}$ is, up to this change of signs of the basis, a matrix with positive entries, and by the Perron--Frobenius theorem its eigenvalue of largest modulus is simple and positive. The two leading levels of \eqref{eq:g-levels} differ by one fermion and lie in different sectors, because the Majorana operators anticommute with $P_X$. Each of them therefore has the largest modulus of its sector, and the signs $p(-1)^{L/2}$ are opposite.
+\end{proof}
+
+\subsection{The limiting distribution of the zeros}\label{ssec:g-limit}
+
+Theorem~\ref{thm:g-main} concerns all long chains, and we need the distribution of the zeros in the limit $N\to\infty$. Beraha, Kahane and Weiss~\cite{BKW} and Sokal~\cite{Sokal} showed that the zeros of such traces accumulate where two eigenvalues share the largest modulus. We use this fact as a statement on the limit of the counting measures, which holds for the present transfer matrix at every temperature.
+
+Let $w=z+1/z$. The spin flip gives $P_XT(z)P_X=z^LT(1/z)$. With $\hat T=z^{-L/2}T(z)$ the matrix $\hat T^2=z^{-L}T(z)^2$ therefore satisfies $\hat T(1/z)^2=P_X\hat T(z)^2P_X$, and the coefficients of its characteristic polynomial are polynomials in $w$. Hence the moduli of the eigenvalues of $\hat T$ depend only on $w$, and we denote the two largest, counted with multiplicity, by $\rho_1(w)\ge\rho_2(w)$. For even $N$ the function $G_N(w)=z^{-NL/2}F_N(z)=\tr\hat T^N$ is a polynomial in $w$, and zeros $z<0$ of $F_N$ correspond to zeros $w\le-2$ of $G_N$. Let $\mu_N$ be the sum of the unit masses at the zeros of $G_N$, counted with multiplicity and divided by $N$.
+
+\begin{lemma}\label{lem:g-tie}
+Let $\lambda_1$ and $\lambda_2$ be eigenvalues of $\hat T^2$ that are analytic functions of $w$ on a disc. If $|\lambda_1|=|\lambda_2|$ on the disc, then $\lambda_1=\lambda_2$ there.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:m-T} the matrix $T$ is the product of the symmetric matrix with entries $\prod_ra^{[s_r=s_r']}$ and a diagonal matrix. The first factor is a tensor power of an invertible matrix of order two, and the entries of the second are positive for $z>0$. Hence $\hat T^2$ is invertible for $z\ne0$, and for $z>0$ the matrix $T$ is similar to a real symmetric matrix, so that the eigenvalues of $\hat T^2$ are positive.
+
+On the disc the quotient $\lambda_1/\lambda_2$ is analytic and of modulus one, and it is therefore a constant $c$. Let $P(\lambda,w)$ be the characteristic polynomial of $\hat T^2$. The resultant of $P(\lambda,w)$ and $P(c\lambda,w)$ with respect to $\lambda$ is a polynomial in $w$ that vanishes on the disc and hence everywhere. For every $w$ the matrix $\hat T^2$ thus has two eigenvalues with the quotient $c$. For $w>2$ these are positive numbers, and $c=1$.
+\end{proof}
+
+\begin{proposition}\label{prop:g-limit}
+Let $L\ge1$ and $0<a<1$. The function $\ln\rho_1$ is subharmonic in $w$, and as $N\to\infty$ through the even integers the measures $\mu_N$ converge vaguely to
+\begin{equation}\label{eq:g-mu}
+\mu_\infty=\frac1{2\pi}\,\Delta\ln\rho_1 .
+\end{equation}
+If $O$ is an open set that does not meet $(-\infty,-2]$ and $\mu_\infty(O)>\kappa$, then $F_N$ has at least $2\kappa N$ non-real zeros, counted with multiplicity, for every sufficiently large even $N$.
+\end{proposition}
+
+\begin{proof}
+We call a point $w$ exceptional if the largest modulus of the eigenvalues of $\hat T^2$ is attained there by two different eigenvalues. Outside a finite set of points the distinct eigenvalues of $\hat T^2$ are locally analytic functions of $w$ with distinct values. Near such a point the exceptional points are contained in the union of the sets $|\lambda_i|=|\lambda_j|$ over the pairs of different functions. By Lemma~\ref{lem:g-tie} the harmonic function $\ln|\lambda_i/\lambda_j|$ does not vanish identically, and its zero set has measure zero. Hence the exceptional points form a set of measure zero.
+
+At every other point one eigenvalue $\lambda$ of $\hat T^2$, of some multiplicity $k$, exceeds all others in modulus, and $G_N=k\lambda^{N/2}(1+o(1))$. The functions $\frac1N\ln|G_N|$ therefore converge to $\ln\rho_1$ almost everywhere. They are subharmonic, and they are at most $\ln\rho_1+(L\ln2)/N$ because $|G_N|\le2^L\rho_1^N$. As they converge at some point, they do not tend to $-\infty$, and every subsequence thus has a further subsequence that converges in $L^1_{\mathrm{loc}}$ to a subharmonic function~\cite{Hormander}. This function equals $\ln\rho_1$ almost everywhere, and hence everywhere because $\rho_1$ is continuous and positive. The full sequence therefore converges to $\ln\rho_1$ in $L^1_{\mathrm{loc}}$. The Laplacian of $\frac1N\ln|G_N|$ is $2\pi\mu_N$. Convergence in $L^1_{\mathrm{loc}}$ implies the convergence of the Laplacians as distributions, which for positive measures is vague convergence.
+
+A zero $w\notin(-\infty,-2]$ of $G_N$ comes from a pair $z,1/z$ that is not negative, and since $F_N$ has no positive zeros, this pair is non-real. For an open set $O$ the lower limit of $\mu_N(O)$ is at least $\mu_\infty(O)$. If $\mu_\infty(O)>\kappa$, then $G_N$ has at least $\kappa N$ zeros in $O$ for large even $N$, and $F_N$ has twice as many non-real zeros.
+\end{proof}
+
+\subsection{Proof for even $L$}\label{sec:g-even}
+
+Suppose that, for some even $L$ that is large in the sense of Lemma~\ref{lem:g-small}, the measure $\mu_\infty$ is carried by the half line $(-\infty,-2]$. Then $\ln\rho_1$ is harmonic on the complement of this half line. Steps 1 to 3 show that this is impossible.
+
+\medskip\noindent\textit{Step 1. A zero-free interval.} Let $z=-e^u$, so that $w+2=-4\sinh^2(u/2)$, and normalize $\Lambda=1$. By Lemma~\ref{lem:g-herm} a constant multiple of $\hat T$ is similar to $H_{-1}+E$ with $\|E\|\le|u|Le^{\Ks}$ for $|u|Le^{\Ks}\le1$. Let
+\begin{equation}\label{eq:g-ustar}
+u_*=\frac{1-e^{-K}}{4Le^{\Ks}} .
+\end{equation}
+The eigenvalues of $H_{-1}+E$ lie within $\|E\|$ of those of the Hermitian matrix $H_{-1}$, with the same multiplicities in each separated group. Let $L$ be so large that $e^{-e_0}>(1+e^{-K})/2$. For $|u|<u_*$, Lemma~\ref{lem:g-sign} then shows that two eigenvalues $r_1(u)$ and $r_2(u)$ near $\pm1$ and $\mp e^{-e_0}$ are simple and analytic, and that all others have smaller modulus. The function $g=\ln|r_1/r_2|$ is harmonic for $|u|<u_*$, and $g(0)=e_0>0$.
+
+For $|u|<u_*$ we have $\ln\rho_1=\ln|r_2|+\max(g,0)$. In this disc the condition $w\le-2$ means that $u$ is real. By assumption $\max(g,0)$ is therefore harmonic in each of the two half discs $\mathrm{Im}\,u>0$ and $\mathrm{Im}\,u<0$. If $g$ were negative at some point of a half disc, $\max(g,0)$ would vanish on an open set and hence on the whole half disc, whereas $g>0$ near $u=0$. Thus $g\ge0$ in both half discs, and by continuity in the whole disc. A non-negative harmonic function that vanishes at one point vanishes identically, and $g(0)>0$. Hence $g>0$ for $|u|<u_*$.
+
+It follows that $\ln\rho_1=\ln|r_1|$ is harmonic in $u$ on this disc. As a function of $w$ it is then harmonic near $w=-2$, the point $w=-2$ included, because a bounded harmonic function has no isolated singularity. The measure $\mu_\infty$ thus vanishes on the interval $-2-\eta<w\le-2$ with $\eta=u_*^2/4$, and it is carried by $(-\infty,-2-\eta]$. We write
+\begin{equation}\label{eq:g-cut}
+\Omega=\mathbb C\setminus(-\infty,-2-\eta]
+\end{equation}
+for the complement.
+
+\medskip\noindent\textit{Step 2. A non-negative superharmonic function.} By Step 1 the function $\ln\rho_1$ is harmonic on $\Omega$. Let $U(w)$ be the companion matrix of the characteristic polynomial of $\hat T^2$. Its entries are polynomials in $w$, and the spectral radii of $U$ and of $U\wedge U$ are $\rho_1^2$ and $\rho_1^2\rho_2^2$. The logarithm of the spectral radius of an analytic family of matrices is subharmonic~\cite{Vesentini}, see also \cite[Theorem~3.4.7]{Aupetit}, and $\ln(\rho_1\rho_2)$ is therefore subharmonic in $w$. Hence
+\begin{equation}\label{eq:g-h}
+\chi=\ln\frac{\rho_1}{\rho_2}=2\ln\rho_1-\ln(\rho_1\rho_2)
+\end{equation}
+is superharmonic and non-negative on $\Omega$.
+
+\medskip\noindent\textit{Step 3. Comparison of the two fields.} At $w=-2$ we have $\chi=e_0$. Near $w=2$ we put $z=e^u$, so that $w-2=4\sinh^2(u/2)$. We now normalize the largest eigenvalue of $H_1$ to one. By Lemmas~\ref{lem:g-herm} and~\ref{lem:g-zero} and the same perturbation bound, $\chi\ge m/2$ whenever $|u|Le^{\Ks}\le\frac12e^{-m/2}(1-e^{-m/2})$. This region contains the disc $|w-2|\le\delta$ with
+\begin{equation}\label{eq:g-delta}
+\delta=\frac{e^{-m}(1-e^{-m/2})^2}{16L^2e^{2\Ks}} .
+\end{equation}
+Let $\zeta=(w+2+\eta)^{1/2}$, which maps $\Omega$ onto the right half plane, and let $\zeta_0=(4+\eta)^{1/2}$ be the image of $w=2$. The function
+\begin{equation}\label{eq:g-green}
+\Gamma(w)=\ln\left|\frac{\zeta+\zeta_0}{\zeta-\zeta_0}\right|
+\end{equation}
+is harmonic on $\Omega\setminus\{2\}$ and vanishes on the cut and at infinity. On the circle $|w-2|=\delta$ we have $|\zeta-\zeta_0||\zeta+\zeta_0|=\delta$ and $|\zeta+\zeta_0|\le5$, so $\Gamma\le\ln(25/\delta)$. By the minimum principle, applied to $\chi-\frac m2\Gamma/\ln(25/\delta)$ outside the disc,
+\begin{equation}\label{eq:g-final}
+e_0=\chi(-2)\ge\frac{m}{2\ln(25/\delta)}\ln\frac{\zeta_0+\sqrt\eta}{\zeta_0-\sqrt\eta}\ge\frac{2m\sqrt\eta}{5\ln(25/\delta)} .
+\end{equation}
+For fixed $K$ the right side is at least a constant times $1/(L\ln L)$, while by \eqref{eq:g-e0} the left side is $O(e^{-KL})$. This is impossible for large $L$. The measure $\mu_\infty$ therefore has positive mass outside $(-\infty,-2]$, and part (i) follows from Proposition~\ref{prop:g-limit}.
+
+\medskip\noindent\textit{Step 4. The rate.} Let $K=2\ln L/L$, which means $k_BT=L|J|/(2\ln L)$. Lemma~\ref{lem:g-small} applies because $KL=2\ln L$, and Steps 1 to 3 remain valid for large $L$. They require that $m>0$, which holds because $K\to0$, that all energies other than $e_0$ are at least $K$, which is part of Lemma~\ref{lem:g-small}, and that $e_0$ is small compared with $K$. As $e^{2\Ks}=\coth K$, the quantities in \eqref{eq:g-final} behave for $L\to\infty$ like
+\begin{subequations}\label{eq:g-asym}
+\begin{align}
+m&\sim\ln L,\\
+\sqrt\eta&\sim\frac{K^{3/2}}{8L},\\
+\ln(25/\delta)&\sim4\ln L .
+\end{align}
+\end{subequations}
+The right side of \eqref{eq:g-final} is therefore asymptotic to $\sqrt\eta/10$, which is of order $(\ln L)^{3/2}L^{-5/2}$. By \eqref{eq:g-e0} the left side is at most of order $(\ln L)^{1/2}L^{-5/2}$. Hence \eqref{eq:g-final} fails for large $L$, and at this temperature $F_N$ has non-real zeros for every sufficiently large even $N$. For each of these $N$ there is a collision at a higher temperature, which gives \eqref{eq:g-rate} with the factor $1/2$. \qed
+
+\subsection{Proof for odd $L$}\label{sec:g-odd}
+
+For odd $L$ the matrix $H_{-1}$ is anti-Hermitian and real, and its eigenvalues are therefore imaginary and occur in conjugate pairs. The two largest moduli are then equal at $z=-1$. Since $\chi$ vanishes at the end of the cut, the argument of Section~\ref{sec:g-even} has to be applied to its slope there, which is controlled by the zero modes.
+
+\begin{lemma}\label{lem:g-zm}
+Let $L$ be odd. Define $p_{2i+1}=p_1a^{2i}$ and $p_{2i}=-p_1\tau a^{2i-1}$, with $p_1>0$ such that $\sum_jp_j^2=1$. The operators
+\begin{subequations}\label{eq:g-zm}
+\begin{align}
+\gamma_x&=\sum_{j=1}^{L}p_j\,x_j,\\
+\gamma_y&=\sum_{j=1}^{L}p_{L+1-j}\,y_j
+\end{align}
+\end{subequations}
+satisfy $\gamma_xH_{-1}=-H_{-1}\gamma_x$ and $\gamma_yH_{-1}=H_{-1}\gamma_y$. All energies $e_k$ but one are positive.
+\end{lemma}
+
+\begin{proof}
+The similarity of Appendix~\ref{app:sec} turns $\gamma_x$ into the operator with the coefficients $\alpha_j=p_j\cosh\Ks$ and $\beta_j=-p_j\sinh\Ks$, which we insert into the recursion \eqref{eq:a-rec} with $\lambda=1$. Equation \eqref{eq:a-rec1} then holds identically. Since $\tanh\Ks=a$, the two equations of the bond $(j,j+1)$ both give $p_{j+1}=-a\tau\,p_j$ for odd $j$ and $p_{j+1}=-(a/\tau)\,p_j$ for even $j$, and \eqref{eq:a-rec4} holds because $L$ is odd. The reflection $j\mapsto L+1-j$ of the strip commutes with $H_{-1}$ and maps $x_j$ to $-iP_Xy_{L+1-j}$, hence $\gamma_x$ to $-iP_X\gamma_y$. For odd $L$ the matrix $P_X$ anticommutes with $H_{-1}$, and $\gamma_y$ therefore commutes with it. An energy $e_k=0$ requires $\lambda=\pm1$, and since both eigenvalues are geometrically simple, the space of zero modes has dimension two, which corresponds to a single energy.
+\end{proof}
+
+Let $V$ be the space on which $|H_{-1}|$ takes its largest value $\Lambda$. By Lemma~\ref{lem:g-zm} and \eqref{eq:g-levels} it has dimension two. Let $Y_j=iX_jZ_j$ and let $\Pi$ be the projection onto $V$.
+
+\begin{lemma}\label{lem:g-cj}
+On $V$ we have $H_{-1}=\pm i\Lambda\gamma_y$ and $\Pi Y_j\Pi=b_j\gamma_y$ with real numbers $b_j$ and
+\begin{equation}\label{eq:g-cj}
+|b_j|\le\frac{\min(a^{L-j},a^{j-1})}{1-a}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+All matrices $X_j$, $Z_j$, $H_{-1}$ and $x_j$ are real, while $Y_j$ and $y_j$ are imaginary. The space $V$ has a real basis, and it is preserved by $\gamma_x$ and $\gamma_y$. As the imaginary Hermitian matrices on a real two-dimensional space are the multiples of a single one, the two identities follow, since $\gamma_y^2=1$.
+
+Up to a sign or a factor $i$, $Y_j$ is the product of the $2j-1$ Majorana operators $x_i$, $y_i$ with $i<j$ and $y_j$. We write each factor as $\omega\gamma_y+v$, where $v$ anticommutes with $\gamma_y$. Then $\|v\|\le1$, $\omega=0$ for $x_i$ and $|\omega|=|p_{L+1-i}|\le a^{L-i}$ for $y_i$. Replacing the factors one after the other by their parts $v$ changes the product by at most $\sum_{i\le j}a^{L-i}$ in norm. The final product has an odd number of factors and anticommutes with $\gamma_y$, so its projection has no component along $\gamma_y$. This gives $|b_j|\le a^{L-j}/(1-a)$.
+
+For the second bound we use $P_XY_j$, which is, up to a phase, the product of $x_j$ and the operators $x_i$, $y_i$ with $i>j$. For odd $L$, $P_X$ anticommutes with $H_{-1}$ and hence with $\gamma_y$ on $V$, and it anticommutes with $\gamma_x$. On $V$ the product $P_X\gamma_y$ is therefore a multiple of $\gamma_x$. The same replacement with $\gamma_x$ and $|p_i|\le a^{i-1}$ gives $|b_j|\le\sum_{i\ge j}a^{i-1}\le a^{j-1}/(1-a)$.
+\end{proof}
+
+Suppose now that $\mu_\infty$ is carried by $(-\infty,-2]$ for some odd $L$. Then $\ln\rho_1$ is harmonic on the complement. A zero-free interval is not needed here, because only points $w=-2\cos\theta$ with $\theta\to0$ enter below. Step 2 of that section applies on the domain $\Omega_0=\mathbb C\setminus(-\infty,-2]$ and shows that $\chi=\ln(\rho_1/\rho_2)$ is superharmonic and non-negative there, and Step 3 with $\eta=0$ and $\zeta=(w+2)^{1/2}$ gives
+\begin{equation}\label{eq:g-oddlow}
+\chi(w)\ge\frac{m}{2\ln(25/\delta)}\ln\left|\frac{\zeta+2}{\zeta-2}\right|
+\end{equation}
+outside the disc $|w-2|\le\delta$.
+
+We evaluate both sides for $z=-e^{i\theta}$ with small $\theta>0$, where $\zeta=2\sin(\theta/2)$. The right side of \eqref{eq:g-oddlow} is $m\theta/(2\ln(25/\delta))+O(\theta^2)$. For the left side we use first-order perturbation theory for the normal matrix $H_{-1}$ and its simple eigenvalues $\pm i\Lambda$. The operator $A$ equals $\sum_j(\cosh\Ks\,Z_j+i\sinh\Ks\,Y_j)$. The two eigenvectors in $V$ are complex conjugate to each other. The expectation value of the real matrix $Z_j$ is therefore the same in both, and it vanishes because $P_X$ preserves $V$ and $P_XZ_jP_X=-Z_j$. The expectation values of $Y_j$ are $\pm b_j$ by Lemma~\ref{lem:g-cj}. Hence
+\begin{equation}\label{eq:g-slope}
+\chi=\theta\,\sinh\Ks\,\Bigl|\sum_{j=1}^{L}b_j\Bigr|+O(\theta^2).
+\end{equation}
+Dividing by $\theta$ and letting $\theta\to0$, we obtain from \eqref{eq:g-cj}
+\begin{equation}\label{eq:g-oddfinal}
+\frac{m}{2\ln(25/\delta)}\le\sinh\Ks\sum_{j=1}^{L}|b_j|\le\frac{2\sinh\Ks}{(1-a)^2}\,e^{-K(L-1)} .
+\end{equation}
+For fixed $K$ the left side is at least a constant times $1/\ln L$. Hence \eqref{eq:g-oddfinal} is false for large $L$, and part (i) follows as for even $L$. For part (ii) let $K=5\ln L/(2L)$. The relations \eqref{eq:g-asym} for $m$ and $\ln(25/\delta)$ still hold, and the left side of \eqref{eq:g-oddfinal} tends to $1/8$. The right side is asymptotic to $\frac14K^{-5/2}L^{-5/2}$ and tends to zero like $(\ln L)^{-5/2}$. Hence \eqref{eq:g-oddfinal} is false for large $L$ at the temperature $k_BT=2L|J|/(5\ln L)$, which proves part (ii). \qed
+
+
+\section{Open problems}\label{sec:open}
+
+For two chains Theorem~\ref{thm:top} gives the temperature above which all zeros are real, for every length. For three and more chains we have no upper bound on $T_{\max}(L,N)$ that holds for all $N$. Proposition~\ref{prop:crit} reduces such a bound, for all sufficiently long chains, to a statement about the eigenvalues of the transfer matrix on the negative real axis, and Conjecture~\ref{conj:crit} says that this statement holds above the threshold $T^*(L)$ of Remark~\ref{rem:more}. Together with the accumulation of zeros below the threshold that is described in Remark~\ref{rem:more}, a proof would make $T^*(L)$ the limit of $T_{\max}(L,N)$ for long chains, provided the length required in Proposition~\ref{prop:crit} can be bounded uniformly on every range of temperatures $T\ge T^*(L)+\eps$ with $\eps>0$.
+
+The second problem is the rate at which the collision temperature grows with the number of chains. The logarithm in \eqref{eq:g-rate} arises because a gap that is bounded by a multiple of $e^{-KL}$ is compared with powers of $L$, and it seems to be a loss of the method. For two chains the threshold $T^*(L)$ is the temperature $T^*$ of \eqref{eq:Tstar}. Numerically $k_BT^*(L)/|J|$ equals $10.85$ and $15.57$ for $L=4,6$, and it equals $4.73$, $7.43$ and $10.00$ for $L=3,5,7$. For $8\le L\le14$ we computed only the temperature of the corresponding exceptional point, which is $20.20\,|J|/k_B$ for $L=8$, and we did not compare it with the definition of Remark~\ref{rem:more}. From $L=4$ to $L=14$ these temperatures grow by about $2.3$ per chain for even $L$ and by about $1.3$ per chain for odd $L$. We expect that the highest collision temperature of long chains is of order $L$, and it would be interesting to have bounds of this order from above and from below.
+
+Up to seven chains, the same numbers show that an even number of chains has a much higher threshold than the odd numbers next to it. Three coupled chains even have a lower threshold than two. On the negative real axis the two leading eigenvalues at low temperature form a pair $\pm r$ for even $L$ and a pair $\pm ir$ for odd $L$, as explained in Remark~\ref{rem:more}, but for seven chains the threshold is an exceptional point as well. We do not know why the temperature is higher for even $L$, nor whether the ratio of the two rates of growth has a limit.
+
+The last problem concerns the nature of the collisions. A multiple zero could in principle involve more than two zeros, or two pairs of zeros could collide at different fields at the same temperature. By Proposition~\ref{prop:outer} every collision temperature corresponds to a zero in $0<a<1$ of the discriminant of $G(a,\cdot)$, which is a polynomial in $a$. If this zero is simple, exactly two zeros $w=z+1/z$ of $G$ meet. They move apart like the square root of the distance from the collision temperature, and they are real on one side of it and non-real on the other. We computed this polynomial in exact arithmetic for two chains with $N\le10$, for three chains with $N\le8$, and for four, five and six chains with $N=4$. In all ten cases all its zeros in $0<a<1$ are simple. We conjecture that this is true for all $L\ge2$ and all even $N\ge4$. Each collision would then change the number of real zeros by exactly four, and the set of real zeros in the plane of the temperature and the field would be a smooth curve whose only singularities under the projection to the temperature axis are folds.
+
+\appendix
+\section{The zeros of the outer chains for four and more chains}\label{app:outer}
+
+We prove parts (ii) to (iv) of Theorem~\ref{thm:low}. The method is that of Sections~\ref{ssec:estimates} and~\ref{ssec:three}, but there are now several interior rows, and the cost of a row depends on its neighbours. We use the notation of Section~\ref{sec:low}. In addition the checkerboard rows are the set $A$ of even sites and the set $B$ of odd sites, and $w(X)$ is the number of odd gaps of $X$, which is even because $N$ is even. For the empty row we set $w=0$. As the number of runs $|X|-e(X)$ of a row is at most $n$ unless the row is full, we have $c(X)\ge e(X)$ for every row, the full row having $c=3n$ and $e=2n$.
+
+If $X_2,\dots,X_{L-1}$ are the sets of up spins of the interior rows and we sum over the two boundary rows first, we obtain
+\begin{equation}\label{eq:P}
+\begin{split}
+P_a(u)&:=a^{(L-2)n-E}F(a,a^3u)\\
+&\phantom{:}=\sum_{X_2,\dots,X_{L-1}}b(X_2)\,b(X_{L-1})\prod_{r=2}^{L-1}D(X_r)\prod_{r=2}^{L-2}K(X_r,X_{r+1}),
+\end{split}
+\end{equation}
+with $D$ and $b$ as in \eqref{eq:weights} and
+\begin{equation}\label{eq:K}
+K(X,Y)=a^{2|X\cap Y|}.
+\end{equation}
+The verification is the same as for \eqref{eq:P3}, and $P_0(u)=2u^{(L-2)n}(1+u)^N$. Lemma~\ref{lem:boundary}, Lemma~\ref{lem:min} and Table~\ref{tab:excess} do not depend on the number of chains. The new estimate expresses the fact that an irregular row makes its neighbour expensive as well.
+
+\begin{lemma}\label{lem:couple}
+For all $X,Y\subseteq\mathbb Z_N$,
+\begin{equation}\label{eq:couple}
+c(Y)+2|X\cap Y|\ \ge\ \tfrac12w(X)+e(Y)+|X\cap Y| .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+If $X=\emptyset$, the claim is $c(Y)\ge e(Y)$. Otherwise a gap $g$ of $X$ encloses a path with $g-1$ sites, and a subset of that path with $e'$ internal bonds has at most $\lfloor g/2\rfloor+e'$ elements. Summing over the gaps gives
+\begin{equation}\label{eq:couplepf}
+|Y\setminus X|\le\sum_g\Bigl\lfloor\frac g2\Bigr\rfloor+e(Y)=n-\tfrac12w(X)+e(Y).
+\end{equation}
+Substituting $|Y\setminus X|=|Y|-|X\cap Y|$ and the definition \eqref{eq:cost} gives \eqref{eq:couple}.
+\end{proof}
+
+\subsection{Four chains}\label{ssec:four}
+
+For four chains each boundary row faces its own interior row, and the two interior rows interact. The partition function becomes
+\begin{equation}\label{eq:P4}
+P_a(u)=\sum_{X,Y\subseteq\mathbb Z_N}b(X)\,b(Y)\,D(X)\,D(Y)\,a^{2|X\cap Y|} .
+\end{equation}
+Because of the interaction, the leading coefficients count pairs of disjoint rows, and on the scales $\gamma=\frac13$ and $\gamma=\frac12$ this positivity keeps every zero that is resolved there off the real axis.
+
+By Lemma~\ref{lem:boundary} the summand has order $a^{N/3}$ times $a$ to the power
+\begin{equation}\label{eq:excess4}
+x_\sigma(X)+x_\sigma(Y)+2|X\cap Y|,
+\end{equation}
+now with $\sigma=\gamma$. In the minimizing rows of Lemma~\ref{lem:min} at $\sigma=1$ we have $t(X)\le1$, so \eqref{eq:blead} is available at all three scales.
+
+\begin{proof}[Proof of Theorem~\ref{thm:low}\textup{(ii)}]
+Take $\gamma=\frac13$. The leading pairs are disjoint and all their gaps are $2$ or $3$. For such a row $c(X)=\frac12w(X)$, and Lemma~\ref{lem:couple} applied in both directions gives $w(X)=w(Y)$. If both rows have $2j$ gaps $3$, each then has $n-3j$ gaps $2$. A gap $2$ contributes $u\eps$, with limit $-s$ after scaling, and a gap $3$ contributes $uJ_2(u)$, with limit $1$. Therefore
+\begin{equation}\label{eq:Q4}
+Q(s)=\sum_{j=0}^{m}M_j\,s^{N-6j},
+\end{equation}
+where $M_j$ is the number of these pairs. It is positive, because $Y=X+1$ is disjoint from $X$ and has the same gaps. All powers of $s$ in \eqref{eq:Q4} are even, so $Q$ has no real zero except a zero of order $2\ell$ at the origin.
+
+Let $\ell=2$ and $\gamma=\frac12$. The leading rows are those of Lemma~\ref{lem:min}(ii). A row with two gaps $2$ contributes $s^2$ and a row with one gap $4$ contributes $1$, and $Q$ is therefore a polynomial in $s^2$ of degree two with non-negative coefficients. As the pairs $(X,X+1)$ show that its first and last coefficients are positive, $Q$ has no real zero.
+
+Let $\ell=1$ and $\gamma=1$. The leading rows have $2m$ gaps $3$ and one gap $2$, or $2m-2$ gaps $3$ and two gaps $4$, and we call them type I and type II. Since they contribute $-s$ and $1$, we have
+\begin{equation}\label{eq:Q4c}
+Q(s)=M_1s^2-M_2s+M_3,
+\end{equation}
+where $M_1$, $M_2$, $M_3$ count the disjoint ordered pairs with both rows of type I, with one row of each type, and with both rows of type II.
+
+Let $X$ be of type I. Denote its elements by $x_0,x_1,\dots,x_{2m}$ with $x_1=x_0+2$ and $x_{k+1}=x_k+3$ for $k\ge1$, where $x_{2m+1}$ is $x_0$. An element of $Y$ in the gap that starts at $x_k$ is $x_0+1$ for $k=0$ and $x_k+\delta_k$ with $\delta_k\in\{1,2\}$ for $k\ge1$. A gap of $X$ contains at most one element of $Y$, since $Y$ has no gap $1$.
+
+If $Y$ is also of type I, every gap of $X$ contains exactly one element of $Y$. The gaps of $Y$ are $1+\delta_1$, then $3+\delta_{k+1}-\delta_k$ for $1\le k<2m$, and finally $4-\delta_{2m}$. As they must not exceed $3$, the sequence $\delta_1,\dots,\delta_{2m}$ is non-increasing. Conversely, a non-increasing sequence gives $2m+1$ gaps in $\{2,3\}$ with sum $6m+2$, hence a row of type I. There are $2m+1$ such sequences and $M_1=N(2m+1)$.
+
+If $Y$ is of type II, exactly one gap of $X$ contains no element of $Y$. If this gap had length $3$, the two elements of $Y$ around it would be at distance at least $5$, which is excluded. It is therefore the gap of length $2$, and the elements around it are at distance $5+\delta_1-\delta_{2m}$. This must equal $4$, hence $\delta_1=1$ and $\delta_{2m}=2$. The other gaps $3+\delta_{k+1}-\delta_k$ must be $3$ or $4$, which means that the sequence is non-decreasing. There are $2m-1$ possibilities and $M_2=2N(2m-1)$.
+
+Finally, there are $\frac12N(2m-1)$ rows of type II. For each of them $X+1$ and $X-1$ are distinct rows of type II disjoint from $X$, so $M_3\ge N(2m-1)$. For the discriminant of \eqref{eq:Q4c} we obtain
+\begin{equation}\label{eq:disc4}
+\begin{split}
+M_2^2-4M_1M_3&\le4N^2(2m-1)^2-4N^2(2m+1)(2m-1)\\
+&=-8N^2(2m-1)<0 .
+\end{split}
+\end{equation}
+Both zeros are non-real, and together with the main scale this shows that all $N$ zeros near $-1$ are non-real.
+\end{proof}
+
+\subsection{Five and more chains}\label{ssec:five}
+
+From five chains on, removing a single interior spin next to the boundary is at least as effective as any larger rearrangement. The relevant scale is then $\gamma=\frac12$ for every number of chains, and one short argument shows that non-real zeros occur.
+
+\begin{lemma}\label{lem:quarter}
+Let $\frac12\le\gamma\le1$. For every row $X$,
+\begin{equation}\label{eq:quarter}
+c(X)+\gamma\,t(X)\ \ge\ \tfrac n2-\tfrac14w(X).
+\end{equation}
+Equality at $\gamma=\frac12$ requires all gaps to be $2$, $3$ or $4$. Equality at $\gamma=1$ requires all gaps to be $3$ or $4$.
+\end{lemma}
+
+\begin{proof}
+The empty row satisfies the strict inequality. For the other rows we subtract $\frac14g$ from the contribution of each gap, and it is enough that the difference is at least $0$ for even $g$ and at least $-\frac14$ for odd $g$. At $\gamma=\frac12$ the gaps $1,2,3,4,5$ give $\frac54,0,-\frac14,0,\frac34$, and a gap $g\ge6$ gives at least $\frac12$. At $\gamma=1$ the gap $2$ gives $\frac12$ and the gap $5$ gives $\frac54$, while the others are unchanged or larger. For the values of $\gamma$ in between it suffices that the left side of \eqref{eq:quarter} is non-decreasing in $\gamma$.
+\end{proof}
+
+\begin{proposition}\label{prop:five}
+Let $L\ge5$ and $\gamma=\frac12$. Then $P_a(-1+sa^{1/2})=a^n(Q(s)+o(1))$, where up to a global sign
+\begin{equation}\label{eq:Q5}
+Q(s)=2s^N+2N\,s^{N-2}+Q_1(s)
+\end{equation}
+with a polynomial $Q_1$ of degree at most $N-3$. If $L\ge6$, then up to a global sign $Q(s)=2\mu(s)^2$, where $\mu$ is the monic polynomial of degree $n$ with the zeros
+\begin{equation}\label{eq:muzeros}
+s_k=2i\cos\frac{(2k-1)\pi}{2n},
+\end{equation}
+for $k=1,\dots,n$.
+\end{proposition}
+
+\begin{proof}
+By Lemmas~\ref{lem:boundary} and~\ref{lem:quarter} the rows $X_2$ and $X_{L-1}$ contribute at least the exponent $n-\frac14(w_2+w_{L-1})$, where $w_r=w(X_r)$. If $L\ge6$, rows $3$ and $L-2$ are different, and Lemma~\ref{lem:couple} bounds their costs and couplings from below by $\frac12w_2$ and $\frac12w_{L-1}$. The total exponent is then at least
+\begin{equation}\label{eq:six}
+n+\tfrac14(w_2+w_{L-1})\ge n .
+\end{equation}
+If $L=5$, there is one row between $X_2$ and $X_4$. Its cost and couplings are at least $\frac12\max(w_2,w_4)\ge\frac14(w_2+w_4)$, and the total is again at least $n$. In both cases $P_a=a^n(Q+o(1))$ for a polynomial $Q$, and by \eqref{eq:blead} the power of $s$ in a leading term is $t(X_2)+t(X_{L-1})$.
+
+The power $s^N$ requires all gaps of $X_2$ and $X_{L-1}$ to equal $2$. The other rows must then have cost $0$ and be disjoint from their neighbours, which leaves the two alternating checkerboard patterns. The power $s^{N-1}$ does not occur, because by Lemma~\ref{lem:quarter} all gaps of a leading row are $2$, $3$ or $4$, and a row with $n-1$ gaps $2$ would have to fill the remaining length $2$ with a gap $3$ or $4$. For $s^{N-2}$ one of the rows $X_2$, $X_{L-1}$ has $n-2$ gaps $2$ and one gap $4$, which means that one element of a checkerboard row has been removed. With two patterns, two boundaries and $n$ elements we count $2N$ such terms. Relative to the first term the removed spin contributes $u^{-1}\to-1$ and the gap $4$ contributes $J_3(-1)=-1$, which proves \eqref{eq:Q5}.
+
+Let $L\ge6$. By \eqref{eq:six} a leading term has $w_2=w_{L-1}=0$ and cost $0$ in the rows between. The rows $X_3,\dots,X_{L-2}$ therefore alternate between $A$ and $B$, while $X_2$ and $X_{L-1}$ arise from checkerboard rows by removing elements, no two of them consecutive. Removing $k$ elements produces $k$ gaps $4$ and $n-2k$ gaps $2$. As before, each removal contributes $(-1)^2=1$, and each boundary gives the factor
+\begin{equation}\label{eq:mu}
+\mu(s)=\sum_{k\ge0}m_k\,s^{n-2k},
+\end{equation}
+where $m_k$ is the number of ways to choose $k$ pairwise non-adjacent elements in a cyclic sequence of $n$. This is $\mu=\lambda^n+(-1/\lambda)^n$ with $\lambda-1/\lambda=s$, by the argument used for \eqref{eq:Q3}. For $\lambda=ie^{i\theta}$ we get $s=2i\cos\theta$ and $\mu=2i^n\cos n\theta$, which vanishes at \eqref{eq:muzeros}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:low}\textup{(iii)} and of \textup{(iv)} for $N\equiv0\pmod4$]
+By \eqref{eq:Q5} the zeros $r_1,\dots,r_N$ of $Q$ satisfy
+\begin{equation}\label{eq:sumsq}
+\sum_{k=1}^Nr_k^2=\Bigl(\sum_kr_k\Bigr)^2-2\sum_{j<k}r_jr_k=-2N<0 .
+\end{equation}
+Hence they are not all real, and since non-real zeros come in conjugate pairs we have proved (iii). If $L\ge6$ and $n$ is even, then every $s_k$ is purely imaginary and non-zero, which proves (iv) in this case.
+\end{proof}
+
+\subsection{The last two zeros}\label{ssec:last}
+
+Let $L\ge6$ and let $n$ be odd. Proposition~\ref{prop:five} leaves two zeros undecided, because $\mu$ has a simple zero at $s=0$ and $Q=2\mu^2$ has a double one. We resolve this pair at the scale $\gamma=1$, that is, with $u=-1+sa$. The idea is to read \eqref{eq:P} as a matrix element of a transfer operator that acts from chain to chain. The dominant eigenvalue of this operator produces an exact square, and the rest has a definite sign.
+
+Let $H$ be the space of functions of a row that are invariant under translation by one site, which contains $b$ and $D$. We define on $H$ the bilinear form $\bil{g_1}{g_2}=\sum_XD(X)g_1(X)g_2(X)$ and the operator
+\begin{equation}\label{eq:M}
+(Tg)(X)=\sum_YK(X,Y)D(Y)g(Y).
+\end{equation}
+Since $K$ is symmetric, $\bil{g_1}{Tg_2}=\bil{Tg_1}{g_2}$, and \eqref{eq:P} becomes $P_a=\bil b{T^{L-3}b}$.
+
+At $a=0$ the weight $D(X)$ vanishes unless $X$ is $A$ or $B$, and there it equals $u^n$. An invariant function takes the same value on $A$ and $B$, so $T$ has rank one at $a=0$. Its non-zero eigenvalue is $u^n$, and the eigenvector normalized to $1$ on $A$ and $B$ is
+\begin{equation}\label{eq:f0}
+f_0(X)=\ind{X\cap A=\emptyset}+\ind{X\cap B=\emptyset}.
+\end{equation}
+Since this eigenvalue is simple, it extends to an eigenvalue $\Lambda$ of $T$ with an eigenvector $f$ that satisfies $f(A)=f(B)=1$, and both are real-analytic in $(a,u)$ near $(0,-1)$. The eigenvalue equation and Lemma~\ref{lem:couple} give
+\begin{equation}\label{eq:fbound}
+f(X)=O\bigl(a^{w(X)/2}\bigr).
+\end{equation}
+
+We split $b$ into its component along $f$ and a remainder $b'=b-\bil fb\bil ff^{-1}f$, which satisfies $\bil f{b'}=0$. This gives the exact identity
+\begin{equation}\label{eq:square}
+P_a=\kappa\,h^2+R ,
+\end{equation}
+with
+\begin{subequations}\label{eq:squareparts}
+\begin{align}
+h&=\bil fb,\label{eq:h}\\
+\kappa&=\Lambda^{L-3}\bil ff^{-1},\label{eq:kappa}\\
+R&=\bil{b'}{T^{L-3}b'}.\label{eq:R}
+\end{align}
+\end{subequations}
+All three are real for real $a$ and $u$. At $a=0$ and $u=-1$ we have $\bil ff=2(-1)^n$, and since $n$ is odd, $\kappa=\frac12(-1)^L$.
+
+\begin{lemma}\label{lem:h}
+As $a\to0$, uniformly for $s$ in compact sets,
+\begin{equation}\label{eq:hlead}
+h=-N\,a^{(n+1)/2}\bigl(s+2+o(1)\bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:fbound} and Lemma~\ref{lem:boundary} the term $X$ of $\bil fb$ has exponent at least $c(X)+t(X)+\frac12w(X)$. If we count $\frac12$ for each odd gap and subtract $\frac14g$ for each gap, we find the contributions $\frac12,\frac14,0,\frac12$ for the gaps $2,3,4,6$ and more than $\frac12$ for all others, while the empty row has exponent $n\ge\frac n2+\frac32$. Since the gaps sum to $2n\equiv2\pmod4$, they are not all equal to $4$, and a single gap $3$ among gaps $4$ is impossible. The minimal exponent is therefore $\frac{n+1}2$, and it is attained exactly when the gaps other than $4$ are one gap $2$, or one gap $6$, or two gaps $3$. All these rows have $t(X)\le1$, and \eqref{eq:blead} applies.
+
+There are $N$ rows with one gap $2$. They have $\frac{n+1}2$ elements and lie in $A$ or in $B$. Hence $f\to1$, and each contributes $(-1)^{(n+1)/2}\,s\,J_3(-1)^{(n-1)/2}=-s$. There are also $N$ rows with one gap $6$, which have $\frac{n-1}2$ elements. Again $f\to1$, and each contributes $(-1)^{(n-1)/2}J_5(-1)J_3(-1)^{(n-3)/2}=-1$.
+
+A row $X$ with two gaps $3$ has $\frac{n+1}2$ elements, and $D(X)b(X)$ equals $a^{(n-1)/2}$ times
+\begin{equation}\label{eq:sign33}
+(-1)^{(n+1)/2}J_2(-1)^2J_3(-1)^{(n-3)/2}=1
+\end{equation}
+to leading order. Here $f$ is of order $a$, and we have to determine its coefficient. The two gaps $3$ divide $X$ into an arc in $A$ and an arc in $B$, both non-empty. In the eigenvalue equation the rows $Y=A$ and $Y=B$ carry a factor $a^2$ or smaller. A row $Y$ with $c(Y)\ge1$ that meets both $A$ and $B$ has $w(Y)\ge2$, and then $f(Y)=O(a)$ by \eqref{eq:fbound} and its term is $O(a^2)$. The same is true of the empty row, of the rows of cost at least $2$, and of the rows of cost $1$ that meet $X$. The terms of order $a$ therefore come from rows $Y$ with $c(Y)=1$ that are disjoint from $X$ and lie in $A$ or in $B$. A row of cost $1$ has $e(Y)=0$ and $n-1$ elements, because $e(Y)=1$ would force $n$ runs and hence only runs of length one. So $Y$ is $A$ or $B$ with one element removed, and it is disjoint from $X$ exactly when that element is the only element of $X$ in the same checkerboard row. Each such $Y$ contributes $\Lambda^{-1}D(Y)\to-a$. Thus $f(X)=-a\,\nu(X)+o(a)$, where $\nu(X)$ is the number of the two arcs that consist of one element. Summing over $X$ amounts to choosing the position of a one-element arc, which gives $\sum_X\nu(X)=N$. The total contribution of these rows is $-N$, and adding the three parts gives \eqref{eq:hlead}.
+\end{proof}
+
+\begin{lemma}\label{lem:R}
+There is a constant $C>0$, depending on $n$ and $L$, such that uniformly for $s$ in compact sets
+\begin{equation}\label{eq:Rlead}
+R=a^{\,n+L-5}\bigl(C+o(1)\bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\emph{Elimination of the checkerboard rows.} Let $U$ be the set of rows other than $A$ and $B$, on which the cost is at least $1$. If $g\in H$ and $\bil fg=0$, then
+\begin{equation}\label{eq:gA}
+g(A)=g(B)=-\frac1{2u^n}\sum_{Y\in U}D(Y)f(Y)g(Y).
+\end{equation}
+Inserting this into \eqref{eq:M} removes $A$ and $B$ from the sum and gives
+\begin{subequations}\label{eq:elim}
+\begin{align}
+(Tg)(X)&=\sum_{Y\in U}K'(X,Y)D(Y)g(Y),\label{eq:elimT}\\
+K'(X,Y)&=K(X,Y)-\tfrac12\bigl(K(X,A)+K(X,B)\bigr)f(Y).\label{eq:elimK}
+\end{align}
+\end{subequations}
+The operator $T$ preserves the condition $\bil fg=0$, so \eqref{eq:elimT} can be iterated. In the same way $\bil{b'}g=\bil bg=\sum_{X\in U}b''(X)D(X)g(X)$ with $b''=b-b(A)f$. Consequently
+\begin{equation}\label{eq:Rsum}
+\begin{split}
+R={}&\sum_{X_2,\dots,X_{L-1}\in U}b''(X_2)D(X_2)\\
+&\times\Bigl[\prod_{r=2}^{L-2}K'(X_r,X_{r+1})D(X_{r+1})\Bigr]b'(X_{L-1}).
+\end{split}
+\end{equation}
+
+\emph{Orders of the factors.} First, $D(X)b''(X)$ and $D(X)b'(X)$ are $O(a^{n/2-w(X)/4})$. For $D(X)b(X)$ this is Lemma~\ref{lem:quarter} with $\gamma=1$, and the corrections are smaller, since $b(A)=O(a^n)$ and $\bil fb=O(a^{(n+1)/2})$. Next, for $X,Y\in U$,
+\begin{subequations}\label{eq:Kbounds}
+\begin{align}
+K'(X,Y)D(Y)&=O\bigl(a^{\max(1,\,w(X)/2)}\bigr),\label{eq:Kb1}\\
+D(X)K'(X,Y)&=O\bigl(a^{\max(1,\,w(Y)/2)}\bigr).\label{eq:Kb2}
+\end{align}
+\end{subequations}
+For the first term of \eqref{eq:elimK} both bounds follow from Lemma~\ref{lem:couple} and from the fact that the cost is at least $1$ on $U$. For the second term, Lemma~\ref{lem:couple} with $Y=A$ and with $Y=B$ gives $|X\cap A|\ge\frac12w(X)$ and $|X\cap B|\ge\frac12w(X)$, which yields \eqref{eq:Kb1}. The bound \eqref{eq:Kb2} follows from \eqref{eq:fbound}.
+
+We use \eqref{eq:Kb1} for the pair $(X_2,X_3)$, \eqref{eq:Kb2} for the pair $(X_{L-2},X_{L-1})$, and $D=O(a)$ for the $L-6$ rows between $X_3$ and $X_{L-2}$. The exponent of a term of \eqref{eq:Rsum} is then at least
+\begin{equation}\label{eq:Rexp}
+n+(L-6)+\sum_{r\in\{2,L-1\}}\Bigl(\max\bigl(1,\tfrac12w_r\bigr)-\tfrac14w_r\Bigr).
+\end{equation}
+Each $w_r$ is even, so each summand is at least $\frac12$, with equality only for $w_r=2$, and we conclude that the exponent is at least $n+L-5$.
+
+\emph{Leading terms.} Equality requires $w_2=w_{L-1}=2$. By Lemma~\ref{lem:quarter} the rows $X_2$ and $X_{L-1}$ then have two gaps $3$ and otherwise gaps $4$, while the rows $X_3,\dots,X_{L-2}$ have cost $1$, hence $n-1$ elements. By \eqref{eq:sign33} the end factors have limit $1$, and since $n-1$ is even the rows between contribute $u^{n-1}\to1$. So
+\begin{equation}\label{eq:C}
+C=\sum\prod_{r=2}^{L-2}K_0'(X_r,X_{r+1}),
+\end{equation}
+where the sum is over the rows just described and $K_0'(X,Y)=\ind{X\cap Y=\emptyset}-\frac12f_0(X)f_0(Y)$ is the value of $K'$ at $a=0$.
+
+\emph{Positivity.} Put $p(X)=\ind{X\cap A=\emptyset}$ and $q(X)=\ind{X\cap B=\emptyset}$, so that $f_0=p+q$. Translation by one site exchanges $p$ and $q$, and for an invariant function $g$ we therefore have $\sum_Yp(Y)g(Y)=\sum_Yq(Y)g(Y)$. Both $K_0'$ and the kernel below are invariant under simultaneous translation. All partial sums of \eqref{eq:C} are then invariant functions, and we may replace $K_0'$ factor by factor by
+\begin{equation}\label{eq:Ksharp}
+K''(X,Y)=\ind{X\cap Y=\emptyset}-p(X)q(Y)-q(X)p(Y).
+\end{equation}
+Because the rows in \eqref{eq:C} are not empty, at most one of the last two products is non-zero. If one of them equals $1$, then $X$ and $Y$ lie in different checkerboard rows and are disjoint. Hence $K''$ takes only the values $0$ and $1$, and it equals $1$ whenever $X$ and $Y$ are disjoint and $X$ meets both $A$ and $B$.
+
+It remains to exhibit one non-zero term. Let $X_2$ have two gaps $3$ and otherwise gaps $4$, and let $X_3$ consist of $x+1$ and $x+3$ for every gap $(x,x+4)$ of $X_2$, and of $x+1$ for every gap $(x,x+3)$. Then $X_3$ has $n-1$ elements, two gaps $3$ and otherwise gaps $2$, and it is disjoint from $X_2$. Set $X_r=X_3+(r-3)$ for $3\le r\le L-2$ and $X_{L-1}=X_2+(L-5)$. Consecutive rows are disjoint because no gap equals $1$, and every row has odd gaps and so meets both $A$ and $B$. We have thus found a term equal to $1$, and therefore $C\ge1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:low}\textup{(iv)} for $N\equiv2\pmod4$]
+Lemmas~\ref{lem:h} and~\ref{lem:R} turn \eqref{eq:square} into
+\begin{equation}\label{eq:final}
+P_a=\kappa\,a^{n+1}\Bigl[h_a(s)^2+a^{L-6}\,\rho_a(s)\Bigr],
+\end{equation}
+where $h_a=-a^{-(n+1)/2}h$ and $\rho_a=R/(\kappa a^{n+L-5})$, so that $h_a(s)\to N(s+2)$ and $\rho_a(s)\to2(-1)^LC$. Both functions are analytic in $s$ and real for real $s$. The limit of the bracket is $N^2(s+2)^2$ for $L\ge7$ and $N^2(s+2)^2+2C$ for $L=6$. As it has degree two, exactly two zeros of $P_a$ have bounded $s$. These are the two zeros left open by Proposition~\ref{prop:five}, and the other $N-2$ zeros are non-real.
+
+If $L$ is even, the bracket is positive for real $s$ in any fixed bounded interval once $a$ is small, and both zeros are non-real. If $L$ is odd, then $\rho_a<0$ near $s=-2$, and the bracket is the product of
+\begin{equation}\label{eq:factors}
+h_a(s)\pm a^{(L-6)/2}\sqrt{-\rho_a(s)} .
+\end{equation}
+Each factor is real and continuous for real $s$ near $-2$ and changes sign there, and hence it has a real zero. The two zeros are different because $\rho_a$ does not vanish, and both remaining zeros are therefore real.
+\end{proof}
+
+\begin{remark}\label{rem:rate}
+Let $s_\pm$ be the two zeros. Their distance satisfies
+\begin{equation}\label{eq:pair}
+\Bigl(\frac{s_+-s_-}2\Bigr)^2=-(-1)^L\,\frac{2C}{N^2}\,a^{L-6}\,(1+o(1)).
+\end{equation}
+For $L=6$ this is read off the limit of the bracket in \eqref{eq:final}, and for $L\ge7$ it follows by subtracting the two equations $h_a(s_\pm)=\mp a^{(L-6)/2}(-\rho_a(s_\pm))^{1/2}$, in which the square root is imaginary for even $L$. The midpoint of the pair tends to $-2$, and for $L\ge8$ the formula describes the distance between the two zeros, which need not be their distance from $-2$. The constant $C$ is computed from \eqref{eq:C} with \eqref{eq:Ksharp}. For $N=6$ it equals $48,132,360,984$ for $L=6,7,8,9$.
+\end{remark}
+
+\section{The secular equation at $z=-1$}\label{app:sec}
+
+The proof of Lemma~\ref{lem:g-sec} uses a recursion from site to site, which we write out here. From \eqref{eq:g-maj} one finds $X_j=ix_jy_j$ and $Z_jZ_{j+1}=iy_jx_{j+1}$, and the factors of $H_{-1}$ therefore act on the Majorana operators as follows. With $c=\cosh2\Ks=C/S$ and $s=\sinh2\Ks=1/S$,
+\begin{subequations}\label{eq:a-D}
+\begin{align}
+D^2x_jD^{-2}&=c\,x_j-is\,y_j,\\
+D^2y_jD^{-2}&=c\,y_j+is\,x_j .
+\end{align}
+\end{subequations}
+The operator $B$ leaves $x_1$ and $y_L$ unchanged, and for $1\le j<L$
+\begin{subequations}\label{eq:a-B}
+\begin{align}
+By_jB^{-1}&=C\,y_j+iS\,x_{j+1},\\
+Bx_{j+1}B^{-1}&=C\,x_{j+1}-iS\,y_j .
+\end{align}
+\end{subequations}
+Finally $P_X$ changes the sign of every Majorana operator, while
+\begin{subequations}\label{eq:a-P}
+\begin{align}
+P_Zx_jP_Z&=(-1)^{j-1}x_j,\\
+P_Zy_jP_Z&=(-1)^{j}y_j .
+\end{align}
+\end{subequations}
+We denote the linear maps \eqref{eq:a-D}, \eqref{eq:a-B} and \eqref{eq:a-P} by $R_A$, $R_B$ and $\sigma$. Conjugation by $H_{-1}=P_XDBP_ZD$ is $-R_A^{1/2}R_B\sigma R_A^{1/2}$, which is similar to $-R_AR_B\sigma$ through $\psi\mapsto R_A^{1/2}\psi$, that is, through conjugation by $D$. Since $\sigma$ gives the same sign to $y_j$ and $x_{j+1}$, it commutes with $R_B$. Hence $-\lambda$ is an eigenvalue of the action if and only if there is a non-zero $\psi$ with
+\begin{equation}\label{eq:a-eig}
+\sigma R_B\psi=\lambda R_A^{-1}\psi .
+\end{equation}
+
+We write $\psi=\sum_j(\alpha_jx_j+i\beta_jy_j)$ and compare the coefficients of $x_1$, of $y_j$ and $x_{j+1}$ for $1\le j<L$, and of $y_L$. This gives
+\begin{subequations}\label{eq:a-rec}
+\begin{align}
+\alpha_1&=\lambda(c\,\alpha_1+s\,\beta_1),\label{eq:a-rec1}\\
+(-1)^j(C\beta_j-S\alpha_{j+1})&=\lambda(c\,\beta_j+s\,\alpha_j),\label{eq:a-rec2}\\
+(-1)^j(C\alpha_{j+1}-S\beta_j)&=\lambda(c\,\alpha_{j+1}+s\,\beta_{j+1}),\label{eq:a-rec3}\\
+(-1)^L\beta_L&=\lambda(c\,\beta_L+s\,\alpha_L).\label{eq:a-rec4}
+\end{align}
+\end{subequations}
+The first equation determines $\beta_1$ from $\alpha_1$, and \eqref{eq:a-rec2} and \eqref{eq:a-rec3} then determine $\alpha_{j+1}$ and $\beta_{j+1}$ in turn. A solution is thus fixed by $\alpha_1$. It is an eigenvector exactly when \eqref{eq:a-rec4} holds.
+
+The two equations at the ends take the form of the others if we introduce $\beta_0$ and $\alpha_{L+1}$. Equation \eqref{eq:a-rec1} is \eqref{eq:a-rec3} with $j=0$ provided that $C\alpha_1-S\beta_0=\alpha_1$, and \eqref{eq:a-rec4} is \eqref{eq:a-rec2} with $j=L$ provided that $C\beta_L-S\alpha_{L+1}=\beta_L$. Because $C-1=\tau S$, the two conditions are
+\begin{subequations}\label{eq:a-bc}
+\begin{align}
+\beta_0&=\tau\alpha_1,\\
+\alpha_{L+1}&=\tau\beta_L .
+\end{align}
+\end{subequations}
+Let $v_j$ be the column vector with components $\beta_j$ and $\alpha_{j+1}$. Then $v_0$ is proportional to $(\tau,1)$, the recursion gives $v_j$ from $v_{j-1}$ by a matrix that depends only on the parity of $j$, and the eigenvalue condition is that the row vector $(-\tau,1)$ annihilates $v_L$.
+
+Let $L$ be even, and let $M$ be the matrix that takes $v_{j-1}$ to $v_{j+1}$ for odd $j$. Solving \eqref{eq:a-rec3} and \eqref{eq:a-rec2} twice, we find
+\begin{equation}\label{eq:a-M}
+M=\frac1{\lambda^2}
+\begin{pmatrix}
+C^2(S+\lambda)^2-S^4 & C\,m(\lambda)\\
+-C\,m(\lambda) & -\lambda^4+3C^2\lambda^2-2SC^2\lambda-C^2
+\end{pmatrix},
+\end{equation}
+where $m(\lambda)=\lambda^3+S\lambda^2-(2S^2+1)\lambda-S$. Its determinant and trace are those of \eqref{eq:g-M}. For $\lambda=\epsilon e^{\pm e}$ the trace is $2-4(\sinh^2e-S^2)$, which is $2\cos2k$ with $\sinh^2e=S^2+\sin^2k$. The eigenvalues of $M$ are therefore $e^{\pm2ik}$, and the Cayley--Hamilton theorem gives
+\begin{equation}\label{eq:a-CH}
+M^{L/2}=\frac{\sin(Lk)}{\sin2k}\,M-\frac{\sin((L-2)k)}{\sin2k} .
+\end{equation}
+The eigenvalue condition $(-\tau,1)M^{L/2}(\tau,1)^{\mathrm T}=0$ thus involves two numbers only. The first is $(-\tau,1)(\tau,1)^{\mathrm T}=1-\tau^2$. For the second a direct computation with \eqref{eq:a-M} and $\lambda=\epsilon e^{\pm e}$ gives
+\begin{equation}\label{eq:a-V}
+(-\tau,1)\,M\,(\tau,1)^{\mathrm T}=\frac{1-\tau^2}{2\tau}\,V_\epsilon(e),
+\end{equation}
+with $V_\epsilon$ as in \eqref{eq:g-secb}. After multiplication by $2\tau\sin2k/(1-\tau^2)$ the condition becomes \eqref{eq:g-seca}. The program \texttt{appB\_secular.py} of the supplementary material verifies \eqref{eq:a-M} and \eqref{eq:a-V} symbolically.
+
+\section*{Acknowledgements}
+
+This work grew out of a remark made to the author by the late C.~N.~Yang, that the zeros of the antiferromagnet follow no apparent rule because they are the projection of a geometric object in higher dimension.
+
+\section*{Statements and Declarations}
+
+\noindent\textit{Use of AI tools.} The author used Claude (Anthropic) to develop and draft proofs, to write the text and the accompanying scripts, and to check references. The author chose the research questions, directed the work, checked the proofs, the computations and the citations, and takes full responsibility for the content.
+
+\smallskip\noindent\textit{Funding.} The author is grateful to the European Union and the R\'egion R\'eunion, France (POE FEDER 2021--2027, No.~2025-0954-007180) for funding support.
+
+\smallskip\noindent\textit{Data availability.} The programs that check the formulas and produce the figures and the numerical values of the text are provided as supplementary material (Online Resource~1) and at \url{https://github.com/dubussygauss-lab/yang-lee-antiferromagnetic-folds}, in the folder \texttt{cmp\_checks}. No other data were used.
+
+\smallskip\noindent\textit{Competing interests.} The author has no competing interests to declare.
+
+
+\begin{thebibliography}{99}
+\bibitem{YL} C.~N. Yang, T.~D. Lee, Statistical theory of equations of state and phase transitions. I. Theory of condensation, Phys. Rev. \textbf{87}, 404--409 (1952), \doi{10.1103/PhysRev.87.404}.
+\bibitem{LY} T.~D. Lee, C.~N. Yang, Statistical theory of equations of state and phase transitions. II. Lattice gas and Ising model, Phys. Rev. \textbf{87}, 410--419 (1952), \doi{10.1103/PhysRev.87.410}.
+\bibitem{LSo} E.~H. Lieb, A.~D. Sokal, A general Lee--Yang theorem for one-component and multicomponent ferromagnets, Commun. Math. Phys. \textbf{80}, 153--179 (1981), \doi{10.1007/BF01213009}.
+\bibitem{BB} J. Borcea, P. Br\"and\'en, The Lee--Yang and P\'olya--Schur programs. II. Theory of stable polynomials and applications, Commun. Pure Appl. Math. \textbf{62}, 1595--1631 (2009), arXiv:0809.3087.
+\bibitem{JN} J. Jiang, C.~M. Newman, Thermodynamic limit of the first Lee--Yang zero, Commun. Pure Appl. Math. \textbf{77}, 1224--1234 (2024), \doi{10.1002/cpa.22159}.
+\bibitem{WL} B.-B. Wei, R.-B. Liu, Lee-Yang zeros and critical times in decoherence of a probe spin coupled to a bath, Phys. Rev. Lett. \textbf{109}, 185701 (2012), \doi{10.1103/PhysRevLett.109.185701}.
+\bibitem{Peng} X. Peng, H. Zhou, B.-B. Wei, J. Cui, J. Du, R.-B. Liu, Experimental observation of Lee-Yang zeros, Phys. Rev. Lett. \textbf{114}, 010601 (2015), \doi{10.1103/PhysRevLett.114.010601}.
+\bibitem{Fra} A. Francis, D. Zhu, C. Huerta Alderete, S. Johri, X. Xiao, J.~K. Freericks, C. Monroe, N.~M. Linke, A.~F. Kemper, Many-body thermodynamics on quantum computers via partition function zeros, Sci. Adv. \textbf{7}, eabf2447 (2021), \doi{10.1126/sciadv.abf2447}.
+\bibitem{Rue} D. Ruelle, Some remarks on the location of zeroes of the partition function for lattice systems, Commun. Math. Phys. \textbf{31}, 265--277 (1973).
+\bibitem{HL} O.~J. Heilmann, E.~H. Lieb, Theory of monomer-dimer systems, Commun. Math. Phys. \textbf{25}, 190--232 (1972), \doi{10.1007/BF01877590}.
+\bibitem{LRS} J.~L. Lebowitz, D. Ruelle, E.~R. Speer, Location of the Lee--Yang zeros and absence of phase transitions in some Ising spin systems, J. Math. Phys. \textbf{53}, 095211 (2012), \doi{10.1063/1.4738622}.
+\bibitem{Kim} S.-Y. Kim, Yang-Lee zeros of the antiferromagnetic Ising model, Phys. Rev. Lett. \textbf{93}, 130604 (2004), \doi{10.1103/PhysRevLett.93.130604}.
+\bibitem{KimB} S.-Y. Kim, Density of Yang-Lee zeros and Yang-Lee edge singularity for the antiferromagnetic Ising model, Nucl. Phys. B \textbf{705}, 504--520 (2005), \doi{10.1016/j.nuclphysb.2004.10.034}.
+\bibitem{SBDS} M. Sedik, J.~M. Bhat, A. Dhar, B.~S. Shastry, Yang-Lee zeros of certain antiferromagnetic models, Phys. Rev. E \textbf{110}, 014117 (2024), \doi{10.1103/PhysRevE.110.014117}.
+\bibitem{AS} M. Abdelshafy, M. Sedik, Yang-Lee zeros of two-dimensional nearest-neighbor antiferromagnetic Ising models: a numerical linked cluster expansion study, Phys. Rev. B \textbf{112}, 054445 (2025), \doi{10.1103/x38c-w4z2}.
+\bibitem{PR} H. Peters, G. Regts, Location of zeros for the partition function of the Ising model on bounded degree graphs, J. London Math. Soc. \textbf{101}, 765--785 (2020), \doi{10.1112/jlms.12286}.
+\bibitem{PaR} V. Patel, G. Regts, Deterministic polynomial-time approximation algorithms for partition functions and graph polynomials, SIAM J. Comput. \textbf{46}, 1893--1919 (2017), \doi{10.1137/16M1101003}.
+\bibitem{LSS} J. Liu, A. Sinclair, P. Srivastava, The Ising partition function: zeros and deterministic approximation, J. Stat. Phys. \textbf{174}, 287--315 (2019), \doi{10.1007/s10955-018-2199-2}.
+\bibitem{BGPR} P. Buys, A. Galanis, V. Patel, G. Regts, Lee--Yang zeros and the complexity of the ferromagnetic Ising model on bounded-degree graphs, Forum Math. Sigma \textbf{10}, e7 (2022), \doi{10.1017/fms.2022.4}.
+\bibitem{Pit} J. Pitman, Probabilistic bounds on the coefficients of polynomials with only real zeros, J. Combin. Theory Ser. A \textbf{77}, 279--303 (1997), \doi{10.1006/jcta.1997.2747}.
+\bibitem{LPRS} J.~L. Lebowitz, B. Pittel, D. Ruelle, E.~R. Speer, Central limit theorems, Lee--Yang zeros, and graph-counting polynomials, J. Combin. Theory Ser. A \textbf{141}, 147--183 (2016), \doi{10.1016/j.jcta.2016.02.009}.
+\bibitem{NG} H. Nishimori, R.~B. Griffiths, Structure and motion of the Lee--Yang zeros, J. Math. Phys. \textbf{24}, 2637--2647 (1983), \doi{10.1063/1.525638}.
+\bibitem{SS} A. Sinclair, P. Srivastava, Lee--Yang theorems and the complexity of computing averages, Commun. Math. Phys. \textbf{329}, 827--858 (2014), arXiv:1211.2376.
+\bibitem{AJJMM} M. Assis, J.~L. Jacobsen, I. Jensen, J.-M. Maillard, B.~M. McCoy, Integrability versus non-integrability: hard hexagons and hard squares compared, J. Phys. A \textbf{47}, 445001 (2014), \doi{10.1088/1751-8113/47/44/445001}.
+\bibitem{Heil} O.~J. Heilmann, Location of the zeros of the grand partition function of certain classes of lattice gases, Stud. Appl. Math. \textbf{50}, 385--390 (1971), \doi{10.1002/sapm1971504385}.
+\bibitem{CS} M. Chudnovsky, P. Seymour, The roots of the independence polynomial of a clawfree graph, J. Combin. Theory Ser. B \textbf{97}, 350--357 (2007), \doi{10.1016/j.jctb.2006.06.001}.
+\bibitem{JP} M. Jerrum, V. Patel, Zero-free regions for the independence polynomial on restricted graph classes, J. London Math. Soc. \textbf{113} (2026), \doi{10.1112/jlms.70458}.
+\bibitem{FSE} P. Fendley, K. Schoutens, H. van Eerten, Hard squares with negative activity, J. Phys. A \textbf{38}, 315--322 (2005), \doi{10.1088/0305-4470/38/2/002}.
+\bibitem{Jon} J. Jonsson, Hard squares with negative activity and rhombus tilings of the plane, Electron. J. Combin. \textbf{13}, R67 (2006), \doi{10.37236/1093}.
+\bibitem{Bax} R.~J. Baxter, Hard squares for $z=-1$, Ann. Comb. \textbf{15}, 185--195 (2011), \doi{10.1007/s00026-011-0089-2}.
+\bibitem{MSS} A.~W. Marcus, D.~A. Spielman, N. Srivastava, Interlacing families I: Bipartite Ramanujan graphs of all degrees, Ann. of Math. \textbf{182}, 307--325 (2015), \doi{10.4007/annals.2015.182.1.7}.
+\bibitem{DK} P.~S. Dey, K. Krishnan, Disordered monomer-dimer model on cylinder graphs, J. Stat. Phys. \textbf{190}, 146 (2023), \doi{10.1007/s10955-023-03159-7}.
+\bibitem{Wat} Y. Watanabe, A covering conjecture for the first Lee--Yang zero of the ferromagnetic Ising model, arXiv:2612.02542 (2026).
+\bibitem{BBGP} F. Bencs, P. Buys, L. Guerini, H. Peters, Lee--Yang zeros of the antiferromagnetic Ising model, Ergodic Theory Dynam. Systems \textbf{42}, 2172--2206 (2022), \doi{10.1017/etds.2021.25}.
+\bibitem{CHJR} I. Chio, C. He, A.~L. Ji, R.~K.~W. Roeder, Limiting measure of Lee--Yang zeros for the Cayley tree, Commun. Math. Phys. \textbf{370}, 925--957 (2019), \doi{10.1007/s00220-019-03377-9}.
+\bibitem{HJN} Q. Hou, J. Jiang, C.~M. Newman, Motion of Lee--Yang zeros, J. Stat. Phys. \textbf{190}, 56 (2023), \doi{10.1007/s10955-023-03066-x}.
+\bibitem{MS} V. Matveev, R. Shrock, On properties of the Ising model for complex energy/temperature and magnetic field, J. Phys. A \textbf{41}, 135002 (2008), preprint arXiv:0711.4639, \doi{10.1088/1751-8113/41/13/135002}.
+\bibitem{Man} M. Mandap, The arc threshold of the two-row Ising torus: exact factorization, an algebraic critical coupling, uniformity in the circumference, and the rate of convergence, arXiv:2611.04165 (2026).
+\bibitem{BBCKK} M. Biskup, C. Borgs, J.~T. Chayes, L.~J. Kleinwaks, R. Koteck\'y, Partition function zeros at first-order phase transitions: a general analysis, Commun. Math. Phys. \textbf{251}, 79--131 (2004), \doi{10.1007/s00220-004-1169-5}.
+\bibitem{Fis} M.~E. Fisher, Yang-Lee edge singularity and $\phi^3$ field theory, Phys. Rev. Lett. \textbf{40}, 1610--1613 (1978), \doi{10.1103/PhysRevLett.40.1610}.
+\bibitem{FisB} M.~E. Fisher, Yang-Lee edge behavior in one-dimensional systems, Prog. Theor. Phys. Suppl. \textbf{69}, 14--29 (1980).
+\bibitem{MNU} N. Matsumoto, M. Nakagawa, M. Ueda, Embedding the Yang-Lee quantum criticality in open quantum systems, Phys. Rev. Research \textbf{4}, 033250 (2022), \doi{10.1103/PhysRevResearch.4.033250}.
+\bibitem{LuSS} M.-C. Lu, S.-H. Shi, G. Sun, Dynamical signatures of the Yang-Lee edge singularity in non-Hermitian systems, Phys. Rev. B \textbf{111}, 054309 (2025), \doi{10.1103/PhysRevB.111.054309}.
+\bibitem{Gao} H. Gao, K. Wang, L. Xiao, M. Nakagawa, N. Matsumoto, D. Qu, H. Lin, M. Ueda, P. Xue, Experimental observation of the Yang-Lee quantum criticality in open quantum systems, Phys. Rev. Lett. \textbf{132}, 176601 (2024), \doi{10.1103/PhysRevLett.132.176601}.
+\bibitem{ACFR} V. Azcoiti, G. Di Carlo, E. Follana, E. Royo-Amondarain, Antiferromagnetic Ising model in an imaginary magnetic field, Phys. Rev. E \textbf{96}, 032114 (2017), \doi{10.1103/PhysRevE.96.032114}.
+\bibitem{Krc} R. Kr\v{c}m\'ar, A. Gendiar, L. \v{S}amaj, Ising ferromagnets and antiferromagnets in an imaginary magnetic field, Phys. Rev. E \textbf{105}, 054112 (2022), \doi{10.1103/PhysRevE.105.054112}.
+\bibitem{MW} B.~M. McCoy, T.~T. Wu, Theory of Toeplitz determinants and the spin correlations of the two-dimensional Ising model. II, Phys. Rev. \textbf{155}, 438--452 (1967), \doi{10.1103/PhysRev.155.438}.
+\bibitem{SML} T.~D. Schultz, D.~C. Mattis, E.~H. Lieb, Two-dimensional Ising model as a soluble problem of many fermions, Rev. Mod. Phys. \textbf{36}, 856--871 (1964), \doi{10.1103/RevModPhys.36.856}.
+\bibitem{HJ} R.~A. Horn, C.~R. Johnson, \emph{Matrix Analysis}, 2nd ed., Cambridge University Press (2013), Theorem 4.5.9.
+\bibitem{BKW} S. Beraha, J. Kahane, N.~J. Weiss, Limits of zeroes of recursively defined polynomials, Proc. Natl. Acad. Sci. USA \textbf{72}, 4209 (1975), \doi{10.1073/pnas.72.11.4209}.
+\bibitem{Sokal} A.~D. Sokal, Chromatic roots are dense in the whole complex plane, Combin. Probab. Comput. \textbf{13}, 221--261 (2004), \doi{10.1017/S0963548303006023}.
+\bibitem{Hormander} L. H\"ormander, \emph{The Analysis of Linear Partial Differential Operators I}, 2nd edn., Springer (1990), Theorem~4.1.9.
+\bibitem{Vesentini} E. Vesentini, On the subharmonicity of the spectral radius, Boll. Un. Mat. Ital. (4) \textbf{1}, 427--429 (1968).
+\bibitem{Aupetit} B. Aupetit, \emph{A Primer on Spectral Theory}, Springer (1991).
+\end{thebibliography}
+\end{document}
